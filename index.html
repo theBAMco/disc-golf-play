@@ -1154,11 +1154,13 @@ function scratch(x, st, W, H, rnd) {
 function drawTeeSign(canvas, world, info, model) {
   const W = canvas.width = SIGN_W, H = canvas.height = SIGN_H, x = canvas.getContext('2d'), st = signStyleFor(world), rnd = mulberry(info.seed || 1);
   BG[world === 'ice' ? 'ice' : world === 'lava' ? 'lava' : world === 'moon' ? 'moon' : world === 'river' ? 'river' : 'park'](x, W, H, rnd);
-  // number badge + name
-  x.fillStyle = st.badge[0]; x.strokeStyle = st.badge[1]; x.lineWidth = 9; x.beginPath(); x.arc(100, 100, 62, 0, 7); x.fill(); x.stroke();
+  // number badge + name. The sign stands beside the left edge of the tee pad, so on a 390x844 phone the left ~37% of the board can be off
+  // the left edge of the screen (dry-camera holes): badge and name are grouped toward the right so both stay in view.
+  const badgeX = info.damaged ? 540 : 650, R = info.damaged ? 56 : 62;
+  x.fillStyle = st.badge[0]; x.strokeStyle = st.badge[1]; x.lineWidth = 9; x.beginPath(); x.arc(badgeX, 100, R, 0, 7); x.fill(); x.stroke();
   if (st === SIGN_STYLES.moon) { x.save(); x.shadowColor = '#58ffd0'; x.shadowBlur = 14; x.stroke(); x.restore(); }
-  x.fillStyle = st.badge[2]; x.font = `900 94px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(info.n), 100, 104);
-  const nx0 = 186, nx1 = info.damaged ? 575 : 765, maxW = nx1 - nx0, cxn = (nx0 + nx1) / 2;
+  x.fillStyle = st.badge[2]; x.font = `900 ${info.damaged ? 84 : 94}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(info.n), badgeX, 104);
+  const nx0 = 290, nx1 = badgeX - R - 18, maxW = nx1 - nx0, cxn = (nx0 + nx1) / 2;
   const one = fitFont(x, info.name, maxW, 88, 20), words = info.name.split(' ');
   let best = null; for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), f = Math.min(fitFont(x, a, maxW, 72, 20), fitFont(x, b, maxW, 72, 20)); if (!best || f > best.f) best = { a, b, f }; }
   if (best && best.f > one * 0.8) { ink(x, st, best.a, cxn, 64, `900 ${best.f}px ${FONT}`, 'center', maxW); ink(x, st, best.b, cxn, 64 + best.f * 1.02, `900 ${best.f}px ${FONT}`, 'center', maxW); }
@@ -1177,9 +1179,9 @@ function drawTeeSign(canvas, world, info, model) {
     ink(x, st, label, 626, y + 1, `800 34px ${FONT}`, 'left', 160); });
   // par + distance line
   x.fillStyle = st.lineBg; rrect(x, 36, 544, W - 72, 74, 22); x.fill(); x.lineWidth = 4; x.strokeStyle = st.badge[1]; x.stroke();
-  const line = signLine(info.par, info.meters); const lf = fitFont(x, line, W - 120, 70, 24);
+  const line = signLine(info.par, info.meters); const lf = fitFont(x, line, 440, 70, 24), lineX = 545;
   x.font = `900 ${lf}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = st.line;
-  if (st === SIGN_STYLES.moon || st === SIGN_STYLES.lava) { x.save(); x.shadowColor = st.line; x.shadowBlur = 12; x.fillText(line, W / 2, 582); x.restore(); } else x.fillText(line, W / 2, 582);
+  if (st === SIGN_STYLES.moon || st === SIGN_STYLES.lava) { x.save(); x.shadowColor = st.line; x.shadowBlur = 12; x.fillText(line, lineX, 582); x.restore(); } else x.fillText(line, lineX, 582);
   if (info.damaged) scratch(x, st, W, H, rnd);
   return { ...counts, line, legend: rows.map(r => r[1]) };
 }
@@ -2203,35 +2205,38 @@ function makeHole(data, index) {
         rocks: [...(data.rocks || []).map(q => ({ x: q.x, z: q.z, r: 0.9 * (q.s || 1) })), ...solids.filter(q => q.kind !== 'station').map(q => ({ x: q.x, z: q.z, r: q.r }))].map(q => { const [x, z] = rot(q.x, q.z); return { x, z, r: q.r }; }),
         craters: craters.map(q => { const [x, z] = rot(q.x, q.z); return { x, z, r: q.r }; }),
         ice: (data.icePatches || []).map(q => q.pts ? { pts: q.pts.map(([x, z]) => rot(x, z)), w: q.w } : (([x, z]) => ({ x, z, r: q.r }))(rot(q.x, q.z))) };
-      // Where it stands: just left of the first leg, about 6 m past the tee, turned to face the tee camera (6 m behind the disc). A spot that
-      // would sit in water, out of bounds, on a tree/rock/story prop or hide a story prop behind it loses to the mirrored (right) side or a nearby spot.
+      // Where it stands (Ben, Dec 8): right beside the tee pad, 1-2 m outside its side edge, level with the pad (never out ahead of it in
+      // the fairway), on the ground at normal height. It is turned to face the tee camera. The side that stays clear of water, out of bounds,
+      // trees/rocks and story props and shows more of the sign on a 390x844 phone wins; the front corner of the pad is preferred.
       const story = COURSE.story?.holes?.[index] || {}, sPts = [story.at, story.to, story.peekTree, ...(story.track || []), ...(story.ledges || [])].filter(Boolean).map(([x, z]) => rot(x, z));
       const blockers = [...trees.filter(q => !q.border).map(q => rot(q.x, q.z)), ...solids.map(q => rot(q.x, q.z)), ...(data.rocks || []).map(q => rot(q.x, q.z)), ...(data.fences || []).flatMap(f => [f.from, f.to].map(([x, z]) => rot(x, z)))];
       const wetView = rivers.length + ponds.length > 0, pcam = new THREE.PerspectiveCamera(72, 390 / 844, 0.1, 500); // the aim camera on a phone: 6 m back / 2.8 m up, or 7.5 / 5.2 on water holes
       pcam.position.set(0, wetView ? 5.2 : 2.8, wetView ? 7.5 : 6); pcam.lookAt(0, wetView ? -0.3 : 0.2, wetView ? -20 : -16); pcam.updateMatrixWorld(true);
       const toWorld = (lx, lz) => new THREE.Vector3(lx, 0, lz).applyAxisAngle(UP, -yaw).add(tee);
-      const spotCost = (cx, cz, lift = 0) => { const a = Math.atan2(-cx, 6 - cz); let c = 0;
-        for (const s of [-1.5, -0.75, 0, 0.75, 1.5]) { const w = toWorld(cx + s * Math.cos(a), cz - s * Math.sin(a)); if (isWater(w.x, w.z)) c += 10; if (isOB(w.x, w.z)) c += 4; }
-        const wl = toWorld(cx - 1.3 * Math.cos(a), cz + 1.3 * Math.sin(a)), wr = toWorld(cx + 1.3 * Math.cos(a), cz - 1.3 * Math.sin(a)); if (Math.abs(groundY(wl.x, wl.z) - groundY(wr.x, wr.z)) > 0.7) c += 2;
-        for (const [x, z] of blockers) if (Math.hypot(x - cx, z - cz) < 3.2) c += 6;
-        for (const [x, z] of sPts) { if (Math.hypot(x - cx, z - cz) < 4.5) c += 8; if (z < cz && Math.abs(Math.atan2(cx, 6 - cz) - Math.atan2(x, 6 - z)) < 0.17) c += 8; }
-        // where it lands on a 390x844 phone screen, using the same camera the aim view uses (higher on water holes): keep it whole, off the HUD
+      const PAD_HALF_W = 1.1; // tee pad is 2.2 x 4 m, centred at local z 0.8 (front edge z -1.2)
+      const spotCost = (cx, cz) => { const a = Math.atan2(-cx, 6 - cz); let c = 0;
+        for (const s of [-1.6, -0.8, 0, 0.8, 1.6]) { const w = toWorld(cx + s * Math.cos(a), cz - s * Math.sin(a)); if (isWater(w.x, w.z)) c += 10; if (isOB(w.x, w.z)) c += 4; }
+        for (const [x, z] of blockers) if (Math.hypot(x - cx, z - cz) < 2.4) c += 6;
+        for (const [x, z] of sPts) if (Math.hypot(x - cx, z - cz) < 3.2) c += 8;
+        // on screen: how much of the board is inside the phone screen, and does it run into the HUD
         const sx = (lx, ly, lz) => { const v = new THREE.Vector3(lx, ly, lz).project(pcam); return [(v.x + 1) * 195, (1 - v.y) * 422]; };
-        const q = [-1, 1].flatMap(s => [SIGN_Y00 + lift - 0.2, SIGN_Y00 + lift + SIGN_BH + 0.3].map(y => sx(cx + s * (SIGN_BW / 2 + 0.2) * Math.cos(a), y, cz - s * (SIGN_BW / 2 + 0.2) * Math.sin(a))));
+        const q = [-1, 1].flatMap(s => [SIGN_Y00, SIGN_Y00 + SIGN_BH].map(y => sx(cx + s * SIGN_BW / 2 * Math.cos(a), y, cz - s * SIGN_BW / 2 * Math.sin(a))));
         const bx0 = Math.min(...q.map(v => v[0])), bx1 = Math.max(...q.map(v => v[0])), by0 = Math.min(...q.map(v => v[1])), by1 = Math.max(...q.map(v => v[1]));
-        if (bx0 < 6 || bx1 > 384) c += 10;
-        for (const [hx0, hy0, hx1, hy1] of [[310, 484, 376, 720], [0, 0, 165, 260], [185, 0, 390, 60], [0, 722, 390, 844]]) if (bx0 < hx1 && bx1 > hx0 && by0 < hy1 && by1 > hy0) c += 6;
+        const vis = Math.max(0, Math.min(bx1, 390) - Math.max(bx0, 0));
+        c += Math.max(0, 1 - vis / 110) * 5; // fully visible part of the board wanted; a partial view costs a little
+        if (vis < 12) c += 6;
+        for (const [hx0, hy0, hx1, hy1] of [[310, 484, 376, 720], [0, 0, 165, 260], [185, 0, 390, 60], [0, 722, 390, 844]]) { const ox = Math.min(Math.min(bx1, 390), hx1) - Math.max(Math.max(bx0, 0), hx0), oy = Math.min(by1, hy1) - Math.max(by0, hy0); if (ox > 0 && oy > 0) c += 5; }
         return c; };
-      let S0 = null, bestCost = 1e9, sLift = 0; const damagedHole = index === 8, lat = damagedHole ? 0.86 : 1; // the sagging hole-9 sign leans out, so it stands a bit closer in
-      search: for (const [cx0, cz] of [[-2.5, -6.5], [2.5, -6.5], [-2.6, -7.5], [2.6, -7.5], [-2.4, -5.5], [2.4, -5.5], [-2.7, -8.5], [2.7, -8.5], [-2.2, -4.5], [2.2, -4.5], [-2.8, -10], [2.8, -10], [-3, -12], [3, -12]]) for (const lf of [0, 0.45, 0.9]) {
-        const cx = cx0 * lat, c = spotCost(cx, cz, lf); if (c < bestCost) { bestCost = c; S0 = { x: cx, z: cz }; sLift = lf; if (!c) break search; } }
+      let S0 = null, bestCost = 1e9;
+      for (const cz of [-1.2]) for (const gap of [1.0]) for (const side of [-1, 1]) {
+        const cx = side * (PAD_HALF_W + gap), c = spotCost(cx, cz); if (c < bestCost - 1e-6) { bestCost = c; S0 = { x: cx, z: cz, gap }; } }
       const ry = Math.atan2(-S0.x, 6 - S0.z), straight = Math.hypot(basket.x - tee.x, basket.z - tee.z);
       const wp = toWorld(S0.x, S0.z), gy = groundY(wp.x, wp.z) - tee.y;
-      const sign = buildTeeSign({ world: WORLD.id, n: index + 1, name: data.name, par: data.par, meters: straight, damaged: index === 8, model, seed: index * 131 + 7, lift: sLift });
+      const sign = buildTeeSign({ world: WORLD.id, n: index + 1, name: data.name, par: data.par, meters: straight, damaged: index === 8, model, seed: index * 131 + 7 });
       sign.root.position.set(S0.x, gy, S0.z); sign.root.rotation.y = ry; pad.add(sign.root);
       sign.posts = sign.postX.map(px => { const lx = S0.x + px * Math.cos(ry), lz = S0.z - px * Math.sin(ry), w = new THREE.Vector3(lx, 0, lz).applyAxisAngle(UP, -yaw).add(tee); return { x: w.x, z: w.z }; });
       // no collider on purpose: discs fly through the sign, so it can never change a throw (the collision lock stays identical)
-      tSign = Object.assign(sign, { spot: { x: S0.x, z: S0.z, cost: bestCost, lift: sLift }, n: index + 1, name: data.name, par: data.par, meters: straight, ft: signFeet(straight), line: signLine(data.par, straight), damaged: index === 8, world: WORLD.id });
+      tSign = Object.assign(sign, { spot: { x: S0.x, z: S0.z, cost: bestCost, gap: S0.gap, lift: 0 }, n: index + 1, name: data.name, par: data.par, meters: straight, ft: signFeet(straight), line: signLine(data.par, straight), damaged: index === 8, world: WORLD.id });
     }
     pad.position.copy(tee); pad.rotation.y = -yaw; group.add(pad);
   }

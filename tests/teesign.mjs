@@ -50,8 +50,15 @@ check('damaged_hole9_only', rows.every(r => r.s.damaged === (r.i === 8) && (r.i 
 check('sign_has_no_collider', rows.every(r => r.s.solid === 0), 'no sign colliders (collision lock untouched)');
 check('sign_in_play_area', rows.every(r => r.s.spot.cost < 10), rows.filter(r => r.s.spot.cost >= 10).map(r => `${r.course}${r.i + 1} cost ${r.s.spot.cost}`).join(' ') || 'no sign in water, OB, trees, rocks or story props');
 const W = 390, Hh = 844;
-check('sign_fully_on_screen', rows.every(r => r.s.screen.x0 >= 0 && r.s.screen.x1 <= W && r.s.screen.y0 >= 0 && r.s.screen.y1 <= Hh), rows.filter(r => !(r.s.screen.x0 >= 0 && r.s.screen.x1 <= W)).map(r => `${r.course}${r.i + 1} x ${r.s.screen.x0 | 0}..${r.s.screen.x1 | 0}`).join(' ') || 'whole sign inside 390x844 on all 45');
-check('sign_big_enough_to_read', rows.every(r => r.s.screen.x1 - r.s.screen.x0 >= 105 && r.s.screen.y1 - r.s.screen.y0 >= 80), `min ${Math.min(...rows.map(r => r.s.screen.x1 - r.s.screen.x0)) | 0} x ${Math.min(...rows.map(r => r.s.screen.y1 - r.s.screen.y0)) | 0} px`);
+// placement (Ben, Dec 8): right beside the tee pad, about 1-2 m outside its side edge, level with the pad, on the ground (not raised), never out ahead in the fairway
+const PAD_HALF_W = 1.1, PAD_FRONT = -1.2, PAD_BACK = 2.8; // tee pad 2.2 x 4 m, centred at local z 0.8
+const sideGap = r => Math.abs(r.s.spot.x) - PAD_HALF_W; // metres from the pad's side edge to the sign's centre
+const plc = rows.filter(r => !(sideGap(r) >= 0.6 && sideGap(r) <= 3 && r.s.spot.z >= PAD_FRONT - 0.05 && r.s.spot.z <= PAD_BACK));
+check('sign_beside_tee_pad', plc.length === 0, plc.map(r => `${r.course}${r.i + 1}: side ${sideGap(r).toFixed(2)} z ${r.s.spot.z}`).join(' ') || `all 45: ${Math.min(...rows.map(sideGap)).toFixed(1)}-${Math.max(...rows.map(sideGap)).toFixed(1)} m outside the pad's side edge, level with the front of the pad (z ${Math.min(...rows.map(r => r.s.spot.z))}..${Math.max(...rows.map(r => r.s.spot.z))})`);
+check('sign_not_raised', rows.every(r => r.s.spot.lift === 0), 'lift 0 on all 45');
+const visW = r => Math.max(0, Math.min(r.s.screen.x1, W) - Math.max(r.s.screen.x0, 0)), visH = r => Math.max(0, Math.min(r.s.screen.y1, Hh) - Math.max(r.s.screen.y0, 0));
+const off = rows.filter(r => !(visW(r) >= 60 && visH(r) >= 60 && r.s.screen.y0 >= 0 && r.s.screen.y1 <= Hh));
+check('sign_partly_on_screen_from_tee', off.length === 0, off.map(r => `${r.course}${r.i + 1}: ${visW(r) | 0}x${visH(r) | 0}`).join(' ') || `some of the sign is on the 390x844 screen on all 45 (smallest visible part ${Math.min(...rows.map(visW)) | 0} x ${Math.min(...rows.map(visH)) | 0} px)`);
 const overlap = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 const hits = rows.flatMap(r => r.hud.filter(e => overlap(r.s.screen, e)).map(e => `${r.course}${r.i + 1}~${e.s}`));
 check('sign_clear_of_hud', hits.length === 0, hits.slice(0, 6).join(' ') || 'no overlap with scorebox, wind, map, buttons, height slider on all 45');
