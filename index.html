@@ -460,6 +460,15 @@ const WORLDS = {
       forest: 'none', earthScale: 44, earthY: 110, extras: ['moonbase', 'ruins'] } },
 };
 
+// ---- HOLE NAMES: the one place to rename a hole. Order = hole 1..9 of each course. Banner, world page, scorecard and tee signs all read these. ----
+const HOLE_NAMES = {
+  park:  ['Welcome Woods', 'Muddy Start', 'Sky High Snag', 'Snapped Pines', 'Fur Alley', 'Lunch Thief', 'Cracked Crossing', 'Howl Hollow', 'The Big Grab'],
+  river: ['Broken Dock', 'Ripple Run', 'Bite Mark Bank', 'The Disc Nest', 'Silent Falls', 'Bubble Trail', "Where'd the Rock Go", 'Under the Bridge', 'Turtle Island'],
+  ice:   ['Base Camp', 'Snack Attack', 'Claw Wall', 'Big Paws', 'Halfway Hut', 'Rumble Ridge', 'Eyes in the Ice', 'Ridge Walker', 'The Bear Cave'],
+  lava:  ['Fern Flats', 'Steam Street', 'Crackle Path', 'Ash Fall', 'Shaky Ground', 'Lava Hop', 'Red Sky', 'Smoke Tower', 'Kaboom Peak'],
+  moon:  ['Moon Base', 'Dust Circles', 'Strange Signals', 'Spinning Wheel', 'Flagless', 'Star Streak', 'Last Steps', 'Shadow Pass', 'Beam Me Up'],
+};
+
 const PARK_COURSE = {
   id: 'park',
   name: 'Maple Park', world: 'park', blurb: 'Wooded park · tree lines & doglegs',
@@ -482,33 +491,33 @@ const PARK_COURSE = {
   },
   holes: [
     {
-      name: 'Maple Gate', par: 3, tip: 'Thread the two giant maples, then it opens up. Driver or Mid.',
+      par: 3, tip: 'Thread the two giant maples, then it opens up. Driver or Mid.',
       tee: [0, 0], basket: [4, -66], width: 18, ob: 14,
       path: [[0, 0], [0, -35], [4, -66]],
       trees: [{ x: -9, z: -26, s: 1 }, { x: -5.5, z: -40, s: 1.6 }, { x: 9.5, z: -40, s: 1.6 }, { x: -7, z: -56, s: 1 }],
     },
     {
-      name: 'Lefty Bend', par: 3, tip: 'Dogleg left round a maple wall. Left Curve (Q) the Driver round the corner.',
+      par: 3, tip: 'Dogleg left round a maple wall. Left Curve (Q) the Driver round the corner.',
       tee: [0, 0], basket: [-32, -72], width: 14, ob: 17,
       path: [[0, 0], [0, -40], [-14, -62], [-32, -72]],
       trees: [{ x: -9, z: -22, s: 1.1, tunnel: true, cw: 1.45 }, { x: -12, z: -31, s: 1.3, tunnel: true, cw: 1.5 }, { x: -16, z: -40, s: 1.2, tunnel: true, cw: 1.5 }, { x: -21, z: -48, s: 1.3, tunnel: true, cw: 1.5 }, { x: -6, z: -36, s: 1, tunnel: true, cw: 1.35 }, { x: -27, z: -55, s: 1.1 },
         { x: 9, z: -52, s: 1.2 }, { x: 6, z: -62, s: 1.3 }, { x: 0, z: -71, s: 1.2 }, { x: -9, z: -79, s: 1.1 }],
     },
     {
-      name: 'Fairy Ring', par: 3, tip: 'Basket inside a ring of maples with a door facing you. Putter through the door.',
+      par: 3, tip: 'Basket inside a ring of maples with a door facing you. Putter through the door.',
       tee: [0, 0], basket: [0, -34], width: 10, ob: 10,
       path: [[0, 0], [0, -34]],
       trees: [{ x: -4.8, z: -29.5, s: 0.85 }, { x: 4.8, z: -29.5, s: 0.85 }, { x: -6.6, z: -34, s: 0.9 }, { x: 6.6, z: -34, s: 0.9 },
         { x: -4.8, z: -38.6, s: 0.9 }, { x: 4.8, z: -38.6, s: 0.9 }, { x: 0, z: -40.8, s: 1 }, { x: -3, z: -15, s: 0.8 }, { x: 5, z: -18, s: 0.8 }],
     },
     {
-      name: 'The Tunnel', par: 3, tip: 'A long, tight tree tunnel. A dead-straight Mid beats a fading Driver.',
+      par: 3, tip: 'A long, tight tree tunnel. A dead-straight Mid beats a fading Driver.',
       tee: [0, 0], basket: [0, -78], width: 7, ob: 7,
       path: [[0, 0], [0, -78]],
       rows: [{ from: [-5.5, -10], to: [-5.5, -68], step: 5, s: 1.1 }, { from: [5.5, -12], to: [5.5, -68], step: 5, s: 1.1 }],
     },
     {
-      name: 'Right Hook', par: 4, tip: 'Long dogleg right along a maple hedge. Right Curve (E) turns it over the corner.',
+      par: 4, tip: 'Long dogleg right along a maple hedge. Right Curve (E) turns it over the corner.',
       tee: [0, 0], basket: [46, -112], width: 16, ob: 15,
       path: [[0, 0], [0, -65], [22, -95], [46, -112]],
       rows: [{ from: [10, -36], to: [30, -82], step: 4.5, s: 1.25, tunnel: true, cw: 1.45 }],
@@ -516,27 +525,27 @@ const PARK_COURSE = {
       fallen: { root: [-11, -45], tip: [1, -53], r: 0.5 }, // a knocked-over tree lying in from the left (solid: trunk, root plate, crown); the right side stays open
     },
     {
-      name: 'The Needle', par: 3, tip: 'A wall of trees with one gap on the right. Aim through the eye of the needle.',
+      par: 3, tip: 'A wall of trees with one gap on the right. Aim through the eye of the needle.',
       tee: [0, 0], basket: [0, -56], width: 10, ob: 12,
       path: [[0, 0], [6, -26], [0, -56]],
       rows: [{ from: [-18, -26], to: [21, -26], step: 3, s: 1.15, gap: [5, 7] }],
       trees: [{ x: -6, z: -46, s: 0.9 }],
     },
     {
-      name: 'Big Sky Bomber', par: 4, tip: 'Huge, wide open meadow. Let the Driver rip twice; one lone oak in the middle.',
+      par: 4, tip: 'Huge, wide open meadow. Let the Driver rip twice; one lone oak in the middle.',
       tee: [0, 0], basket: [-10, -172], width: 30, ob: 18,
       path: [[0, 0], [0, -85], [-10, -172]],
       trees: [{ x: 2, z: -92, s: 1.9 }, { x: -24, z: -140, s: 1.2 }, { x: 14, z: -150, s: 1.1 }],
     },
     {
-      name: 'Maple Summit', par: 3, tip: 'Basket on top of a tall hill. Short of the top rolls back down; a Tomahawk sticks it.',
+      par: 3, tip: 'Basket on top of a tall hill. Short of the top rolls back down; a Tomahawk sticks it.',
       tee: [0, 0], basket: [-4, -64], width: 14, ob: 13,
       path: [[0, 0], [-4, -64]],
       hills: [{ x: -4, z: -64, r: 24, h: 7 }],
       trees: [{ x: -13, z: -30, s: 1.1, w: 3.2, cw: 1.4 }, { x: 9, z: -36, s: 1.1 }, { x: -16, z: -72, s: 1.2 }, { x: 8, z: -76, s: 1.2 }],
     },
     {
-      name: 'Over the Wall', par: 4, tip: 'A tall wire fence crosses the fairway. Tomahawk over it, or find the gap on the far left.',
+      par: 4, tip: 'A tall wire fence crosses the fairway. Tomahawk over it, or find the gap on the far left.',
       tee: [0, 0], basket: [6, -128], width: 16, ob: 14,
       path: [[0, 0], [0, -60], [6, -128]],
       fences: [{ from: [-26, -82], to: [30, -82], h: 4.5, gap: [-19, -12], sign: [3, -82] }], // a tall chain-link fence (DO NOT ENTER) with the old gap on the far left
@@ -565,7 +574,7 @@ const RIVER_COURSE = {
   },
   holes: [
     {
-      name: 'First Crossing', par: 3, tip: 'Carry the river. Anything past it is dry.',
+      par: 3, tip: 'Carry the river. Anything past it is dry.',
       tee: [0, 0], basket: [3, -68], width: 16, ob: 14,
       path: [[0, 0], [0, -34], [3, -68]],
       rivers: [{ pts: [[-70, -26], [-25, -34], [0, -36], [25, -33], [70, -40]], w: 11 }],
@@ -575,7 +584,7 @@ const RIVER_COURSE = {
       rocks: [{ x: 7, z: -28, s: 1.2 }, { x: -6, z: -43, s: 0.9 }],
     },
     {
-      name: 'Peninsula', par: 3, tip: 'The basket sits on a skinny peninsula with water on three sides. Land on the tongue of grass.',
+      par: 3, tip: 'The basket sits on a skinny peninsula with water on three sides. Land on the tongue of grass.',
       tee: [0, 0], basket: [3, -84], width: 12, ob: 14, greenR: 4.5,
       path: [[0, 0], [1, -42], [3, -84]],
       rivers: [{ pts: [[-14, 30], [-14, -30], [-11, -80], [-17, -140]], w: 14 }],
@@ -585,7 +594,7 @@ const RIVER_COURSE = {
       rocks: [{ x: -5, z: -50, s: 1 }, { x: 6, z: -76, s: 0.8 }],
     },
     {
-      name: 'Island Green', par: 3, tip: 'Basket on an island! Miss and re-throw from the drop zone.',
+      par: 3, tip: 'Basket on an island! Miss and re-throw from the drop zone.',
       tee: [0, 0], basket: [0, -52], width: 12, ob: 14, greenR: 5,
       path: [[0, 0], [0, -52]],
       ponds: [{ x: 0, z: -54, r: 17 }], islands: [{ x: 0, z: -53, r: 9.5 }], drop: [0, -33],
@@ -594,7 +603,7 @@ const RIVER_COURSE = {
       rocks: [{ x: -4, z: -49, s: 0.7 }, { x: 9, z: -38, s: 1.1 }],
     },
     {
-      name: 'The Fork', par: 4, tip: 'A creek splits it. Narrow right is direct; wide left is safe.',
+      par: 4, tip: 'A creek splits it. Narrow right is direct; wide left is safe.',
       tee: [0, 0], basket: [17, -110], width: 14, ob: 24,
       path: [[0, 0], [-8, -45], [-6, -88], [17, -110]],
       rivers: [{ pts: [[4, -14], [4, -50], [6, -90], [8, -128]], w: 10, open: [false, true] }, { pts: [[-60, -136], [0, -130], [60, -140]], w: 10 }],
@@ -603,7 +612,7 @@ const RIVER_COURSE = {
       rocks: [{ x: 3, z: -10, s: 1.3 }],
     },
     {
-      name: 'Footbridge', par: 3, tip: 'Wide water. Land on the far bank, or on the bridge.',
+      par: 3, tip: 'Wide water. Land on the far bank, or on the bridge.',
       tee: [0, 0], basket: [0, -64], width: 12, ob: 12,
       path: [[0, 0], [0, -64]],
       rivers: [{ pts: [[-80, -40], [-30, -46], [0, -45], [30, -42], [80, -50]], w: 20 }],
@@ -613,7 +622,7 @@ const RIVER_COURSE = {
       frogs: [{ x: 8, z: -38.5, pad: true }, { x: -9, z: -52, pad: true }, { x: 15, z: -50, pad: true }, { x: -12, z: -35.2, yaw: 3.0 }, { x: 5, z: -56.6, yaw: 0.2 }],
     },
     {
-      name: 'River Bend', par: 4, tip: 'Follow the bend, or cut the corner over the water.',
+      par: 4, tip: 'Follow the bend, or cut the corner over the water.',
       tee: [0, 0], basket: [40, -126], width: 14, ob: 15,
       path: [[0, 0], [-2, -70], [14, -112], [40, -126]],
       rivers: [{ pts: [[30, 40], [24, -30], [34, -80], [52, -104], [90, -118]], w: 18 }],
@@ -621,7 +630,7 @@ const RIVER_COURSE = {
       rocks: [{ x: 14, z: -55, s: 1.1 }],
     },
     {
-      name: 'Oxbow', par: 3, tip: "The river loops round the basket. Don't go long.",
+      par: 3, tip: "The river loops round the basket. Don't go long.",
       tee: [0, 0], basket: [4, -64], width: 12, ob: 14,
       path: [[0, 0], [4, -64]],
       rivers: [{ pts: [[-60, -30], [-16, -36], [-16, -62], [-6, -76], [6, -76], [16, -62], [16, -36], [60, -30]], w: 9 }],
@@ -629,7 +638,7 @@ const RIVER_COURSE = {
       rocks: [{ x: 10, z: -50, s: 0.9 }],
     },
     {
-      name: 'Stepping Stones', par: 4, tip: 'Wide rapids with a rock island in the middle: hop onto it, then cross again (or take the bridge).',
+      par: 4, tip: 'Wide rapids with a rock island in the middle: hop onto it, then cross again (or take the bridge).',
       tee: [0, 0], basket: [-4, -108], width: 13, ob: 13,
       path: [[0, 0], [6, -50], [-4, -108]],
       rivers: [{ pts: [[-70, -32], [0, -38], [70, -30]], w: 20 }, { pts: [[-70, -94], [-20, -88], [20, -92], [70, -84]], w: 12 }],
@@ -639,7 +648,7 @@ const RIVER_COURSE = {
       rocks: [{ x: -3, z: -85, s: 1.3 }, { x: 6, z: -89, s: 1 }, { x: 3, z: -36, s: 0.9 }],
     },
     {
-      name: 'Turtle Island', par: 4, tip: 'Island green to finish! Miss the island and re-throw from the drop zone.',
+      par: 4, tip: 'Island green to finish! Miss the island and re-throw from the drop zone.',
       tee: [0, 0], basket: [-10, -124], width: 13, ob: 14, greenR: 5,
       path: [[0, 0], [4, -60], [-10, -124]],
       rivers: [{ pts: [[-22, 30], [-20, -40], [-24, -100], [-40, -150]], w: 14 }],
@@ -671,7 +680,7 @@ const ICE_COURSE = {
   },
   holes: [
     {
-      name: 'Penguin Landing', par: 3, tip: 'Glossy blue ice slides, white snow stops. Land short of the ice and let it skid in.',
+      par: 3, tip: 'Glossy blue ice slides, white snow stops. Land short of the ice and let it skid in.',
       tee: [0, 0], basket: [3, -62], width: 16, ob: 13,
       path: [[0, 0], [0, -30], [3, -62]],
       icePatches: [{ x: 2, z: -49, r: 7 }], snowDrifts: [{ x: -9, z: -70, r: 6 }, { x: 12, z: -72, r: 5 }],
@@ -680,7 +689,7 @@ const ICE_COURSE = {
       rocks: [{ x: -12, z: -12, s: 1.3 }, { x: 15, z: -50, s: 1 }],
     },
     {
-      name: 'Ice Chute', par: 3, tip: 'A luge run of glare ice between snow walls. Land anywhere in the chute and it slides toward the basket. Too hot and it skates into the sea.',
+      par: 3, tip: 'A luge run of glare ice between snow walls. Land anywhere in the chute and it slides toward the basket. Too hot and it skates into the sea.',
       tee: [0, 0], basket: [0, -82], width: 12, ob: 10,
       path: [[0, 0], [0, -80]],
       icePatches: [{ pts: [[0, -30], [0, -72]], w: 10 }], greenR: 4.5, // the chute ends at a proper green round the basket (Ben)
@@ -689,7 +698,7 @@ const ICE_COURSE = {
       rivers: [{ pts: [[-70, -94], [0, -91], [70, -96]], w: 7 }],
     },
     {
-      name: 'Ice Arch', par: 3, tip: 'A wall of seracs with an arch in the middle. Thread it low, or loft it over the top.',
+      par: 3, tip: 'A wall of seracs with an arch in the middle. Thread it low, or loft it over the top.',
       tee: [0, 0], basket: [0, -72], width: 14, ob: 11,
       path: [[0, 0], [0, -72]],
       arches: [{ x: 0, z: -36, yaw: 0, span: 8, h: 5 }],
@@ -697,7 +706,7 @@ const ICE_COURSE = {
       snowDrifts: [{ x: 8, z: -76, r: 4 }], icePatches: [{ x: -4, z: -60, r: 5 }], ponds: [{ x: -2, z: -86, r: 6 }],
     },
     {
-      name: 'Berg Bend', par: 4, tip: 'A giant iceberg blocks the corner. Bend a big Right Curve around it, or lay up left.',
+      par: 4, tip: 'A giant iceberg blocks the corner. Bend a big Right Curve around it, or lay up left.',
       tee: [0, 0], basket: [44, -128], width: 14, ob: 11,
       path: [[0, 0], [-8, -50], [10, -104], [44, -128]],
       bergs: [{ x: 16, z: -56, r: 12, h: 15 }],
@@ -708,7 +717,7 @@ const ICE_COURSE = {
       penguins: [{ x: 4, z: -26, n: 5, r: 3 }],
     },
     {
-      name: 'Crevasse', par: 4, tip: 'Two open-water crevasses: a wide one off the tee, a narrow one before the green. Ice between them skids.',
+      par: 4, tip: 'Two open-water crevasses: a wide one off the tee, a narrow one before the green. Ice between them skids.',
       tee: [0, 0], basket: [-8, -136], width: 14, ob: 11,
       path: [[0, 0], [0, -70], [-8, -136]],
       rivers: [{ pts: [[-70, -48], [0, -43], [70, -51]], w: 13 }, { pts: [[-60, -114], [0, -110], [60, -116]], w: 5 }],
@@ -719,7 +728,7 @@ const ICE_COURSE = {
       arches: [{ x: 16, z: -80, yaw: 0, span: 7, h: 1.4, tube: 0.6 }],
     },
     {
-      name: 'Snow Ledge', par: 3, tip: 'The basket sits up on a ledge. The icy front face slides short shots back down.',
+      par: 3, tip: 'The basket sits up on a ledge. The icy front face slides short shots back down.',
       tee: [0, 0], basket: [4, -60], width: 13, ob: 11, greenR: 3.5,
       path: [[0, 0], [4, -60]],
       hills: [{ x: 4, z: -60, r: 11, h: 4.5 }],
@@ -729,7 +738,7 @@ const ICE_COURSE = {
       penguins: [{ x: -12, z: -40, n: 4, r: 2.5 }],
     },
     {
-      name: 'Pillar Garden', par: 3, tip: 'Putter hole. Ice pillars ring the basket — find the gap at the front, and mind the ice.',
+      par: 3, tip: 'Putter hole. Ice pillars ring the basket — find the gap at the front, and mind the ice.',
       tee: [0, 0], basket: [0, -34], width: 12, ob: 12, greenR: 5,
       path: [[0, 0], [0, -34]],
       pillars: [{ x: 0.0, z: -38.3, r: 0.7, h: 3.4 }, { x: 3.3, z: -36.8, r: 0.7, h: 3.4 }, { x: 4.2, z: -33.3, r: 0.7, h: 3.4 }, { x: 2.1, z: -30.3, r: 0.7, h: 3.4 }, { x: -2.2, z: -30.3, r: 0.7, h: 3.4 }, { x: -4.2, z: -33.3, r: 0.7, h: 3.4 }, { x: -3.3, z: -36.8, r: 0.7, h: 3.4 }, { x: -2.2, z: -17, r: 0.8, h: 3.4 }, { x: 2.6, z: -23, r: 0.8, h: 3.4 }],
@@ -737,7 +746,7 @@ const ICE_COURSE = {
       penguins: [{ x: 9, z: -12, n: 3, r: 2 }],
     },
     {
-      name: 'Katabatic Run', par: 5, tip: 'Long and windy with the sea along the left. Ice in the fairway gives you free metres.',
+      par: 5, tip: 'Long and windy with the sea along the left. Ice in the fairway gives you free metres.',
       tee: [0, 0], basket: [12, -215], width: 16, ob: 12,
       path: [[0, 0], [-6, -70], [4, -145], [12, -215]],
       rivers: [{ pts: [[-36, 10], [-38, -90], [-26, -250]], w: 10 }],
@@ -749,7 +758,7 @@ const ICE_COURSE = {
       arches: [{ x: 16, z: -90, yaw: 0, span: 7, h: 1.4, tube: 0.6 }],
     },
     {
-      name: 'Station Finish', par: 4, tip: 'Dogleg left to the research station. Thread the arch, or curve over the snow bank.',
+      par: 4, tip: 'Dogleg left to the research station. Thread the arch, or curve over the snow bank.',
       tee: [0, 0], basket: [-44, -132], width: 14, ob: 11,
       path: [[0, 0], [2, -62], [-16, -110], [-44, -132]],
       banks: [{ from: [-8, -40], to: [-24, -92], h: 1.1, w: 2.4 }],
@@ -783,7 +792,7 @@ const LAVA_COURSE = {
   },
   holes: [
     {
-      name: 'Ash Landing', par: 3, tip: 'Welcome to the volcano. Carry the little lava creek; touch the glow and it costs +1.',
+      par: 3, tip: 'Welcome to the volcano. Carry the little lava creek; touch the glow and it costs +1.',
       tee: [0, 0], basket: [2, -60], width: 17, ob: 14,
       path: [[0, 0], [0, -30], [2, -60]],
       rivers: [{ pts: [[-70, -24], [0, -27], [70, -22]], w: 4 }],
@@ -791,7 +800,7 @@ const LAVA_COURSE = {
       rocks: [{ x: -11, z: -14, s: 1.3 }, { x: 13, z: -55, s: 1 }],
     },
     {
-      name: 'Lava Tube', par: 4, tip: 'A narrow basalt corridor between two lava flows. Straight and controlled beats long.',
+      par: 4, tip: 'A narrow basalt corridor between two lava flows. Straight and controlled beats long.',
       tee: [0, 0], basket: [-4, -132], width: 10, ob: 6,
       path: [[0, 0], [2, -65], [-4, -132]],
       rivers: [{ pts: [[-12, 25], [-11, -60], [-18, -165]], w: 8 }, { pts: [[13, 25], [15, -70], [9, -165]], w: 8 }],
@@ -800,7 +809,7 @@ const LAVA_COURSE = {
       snowDrifts: [{ x: 2, z: -108, r: 3.5 }],
     },
     {
-      name: 'Obsidian Arch', par: 3, tip: 'A basalt wall with a lava-rock arch, lava right behind it. Thread the arch, or loft it over the wall.',
+      par: 3, tip: 'A basalt wall with a lava-rock arch, lava right behind it. Thread the arch, or loft it over the wall.',
       tee: [0, 0], basket: [0, -70], width: 14, ob: 11,
       path: [[0, 0], [0, -70]],
       arches: [{ x: 0, z: -34, yaw: 0, span: 8, h: 5 }],
@@ -809,7 +818,7 @@ const LAVA_COURSE = {
       icePatches: [{ x: -3, z: -64, r: 5.5 }], ponds: [{ x: 0, z: -83, r: 6 }],
     },
     {
-      name: 'Magma Moat', par: 3, tip: 'Island green in a lake of lava! Miss and re-throw from the drop zone.',
+      par: 3, tip: 'Island green in a lake of lava! Miss and re-throw from the drop zone.',
       tee: [0, 0], basket: [0, -54], width: 12, ob: 13, greenR: 5,
       path: [[0, 0], [0, -54]],
       ponds: [{ x: 0, z: -55, r: 17 }], islands: [{ x: 0, z: -54, r: 8 }], drop: [0, -33],
@@ -817,7 +826,7 @@ const LAVA_COURSE = {
       rocks: [{ x: -9, z: -30, s: 1.2 }, { x: 10, z: -24, s: 1 }],
     },
     {
-      name: 'Steam Vent Gauntlet', par: 4, tip: 'Four steam vents in a row. Each one blasts the disc up and sideways: ride them for huge carry, and mind the lava on the left.',
+      par: 4, tip: 'Four steam vents in a row. Each one blasts the disc up and sideways: ride them for huge carry, and mind the lava on the left.',
       tee: [0, 0], basket: [12, -142], width: 13, ob: 10,
       path: [[0, 0], [0, -65], [12, -142]],
       vents: [{ x: -1, z: -46, r: 5, up: 22, push: [7, 0] }, { x: 6, z: -74, r: 4.5, up: 20, push: [-6, 0] }, { x: 8, z: -102, r: 5, up: 22, push: [-8, 0] }, { x: 13, z: -124, r: 4, up: 18, push: [5, 0] }],
@@ -826,7 +835,7 @@ const LAVA_COURSE = {
       pillars: [{ x: -4, z: -120, r: 1, h: 4.5, kind: 'basalt' }],
     },
     {
-      name: 'Lava Bridge', par: 4, tip: 'A wide river of lava with one narrow footbridge. Land on the bridge, or carry the whole flow. Obsidian beyond it slides.',
+      par: 4, tip: 'A wide river of lava with one narrow footbridge. Land on the bridge, or carry the whole flow. Obsidian beyond it slides.',
       tee: [0, 0], basket: [-6, -140], width: 14, ob: 11,
       path: [[0, 0], [4, -70], [-6, -140]],
       rivers: [{ pts: [[-70, -36], [0, -46], [70, -56]], w: 17 }, { pts: [[-70, -122], [0, -110], [70, -100]], w: 7 }],
@@ -837,7 +846,7 @@ const LAVA_COURSE = {
       arches: [{ x: 16, z: -80, yaw: 0, span: 7, h: 1.4, tube: 0.6 }],
     },
     {
-      name: 'Crater Rim', par: 3, tip: 'The basket sits on a ledge at the crater rim, with lava on three sides. Deep ash on the front slope stops short throws dead; too long and you are in the lava.',
+      par: 3, tip: 'The basket sits on a ledge at the crater rim, with lava on three sides. Deep ash on the front slope stops short throws dead; too long and you are in the lava.',
       tee: [0, 0], basket: [3, -62], width: 13, ob: 11, greenR: 3.5,
       path: [[0, 0], [3, -62]],
       hills: [{ x: 3, z: -62, r: 12, h: 6 }],
@@ -846,7 +855,7 @@ const LAVA_COURSE = {
       rocks: [{ x: -6, z: -46, s: 1.2 }, { x: 12, z: -48, s: 1 }],
     },
     {
-      name: 'Pyroclastic Run', par: 5, tip: 'Long, windy and hot: lava all down the right and a flow across the middle. Steam vent on the second leg.',
+      par: 5, tip: 'Long, windy and hot: lava all down the right and a flow across the middle. Steam vent on the second leg.',
       tee: [0, 0], basket: [-10, -248], width: 15, ob: 11,
       path: [[0, 0], [6, -80], [-4, -165], [-10, -248]],
       rivers: [{ pts: [[30, 15], [31, -100], [20, -300]], w: 10 }, { pts: [[-70, -118], [0, -126], [60, -118]], w: 7 }],
@@ -857,7 +866,7 @@ const LAVA_COURSE = {
       arches: [{ x: -16, z: -80, yaw: 0, span: 7, h: 1.4, tube: 0.6 }],
     },
     {
-      name: 'Caldera Finish', par: 4, tip: 'Dogleg right around a lava lake. Thread the lava-rock arch, go around it, or cut the corner over the lava.',
+      par: 4, tip: 'Dogleg right around a lava lake. Thread the lava-rock arch, go around it, or cut the corner over the lava.',
       tee: [0, 0], basket: [46, -120], width: 14, ob: 11,
       path: [[0, 0], [-4, -60], [14, -106], [46, -120]],
       ponds: [{ x: 28, z: -64, r: 15 }, { x: 60, z: -128, r: 6 }],
@@ -892,27 +901,27 @@ const MOON_COURSE = {
   },
   holes: [
     {
-      name: 'Tranquility Base', par: 3, tip: 'Low gravity! The disc floats ~40% further, so ease off. No wind on the moon.',
+      par: 3, tip: 'Low gravity! The disc floats ~40% further, so ease off. No wind on the moon.',
       tee: [0, 0], basket: [3, -92], width: 18, ob: 14,
       path: [[0, 0], [0, -46], [3, -92]],
       craters: [{ x: 14, z: -74, r: 5 }],
       pillars: [{ x: 9, z: -52, r: 1.4, h: 2, kind: 'boulder' }],
     },
     {
-      name: 'Crater Cup', par: 3, tip: 'The basket sits inside a crater. Clear the rim, or bounce off it and roll down to the basket.',
+      par: 3, tip: 'The basket sits inside a crater. Clear the rim, or bounce off it and roll down to the basket.',
       tee: [0, 0], basket: [0, -100], width: 16, ob: 13, greenR: 5,
       path: [[0, 0], [0, -100]],
       craters: [{ x: 0, z: -100, r: 8.5, rim: 1.3, dust: false }, { x: 9, z: -62, r: 5 }],
     },
     {
-      name: 'The Rille', par: 3, tip: 'A deep trench crosses the fairway. Carry it: falling in costs +1.',
+      par: 3, tip: 'A deep trench crosses the fairway. Carry it: falling in costs +1.',
       tee: [0, 0], basket: [4, -96], width: 16, ob: 13,
       path: [[0, 0], [4, -96]],
       rivers: [{ pts: [[-70, -50], [0, -54], [70, -48]], w: 9 }],
       pillars: [{ x: -7, z: -80, r: 1.3, h: 2.2, kind: 'boulder' }],
     },
     {
-      name: 'Boulder Field', par: 4, tip: 'Boulders everywhere. Pick a lane and lay up between them.',
+      par: 4, tip: 'Boulders everywhere. Pick a lane and lay up between them.',
       tee: [0, 0], basket: [-12, -165], width: 17, ob: 13,
       path: [[0, 0], [4, -82], [-12, -165]],
       pillars: [{ x: -4, z: -58, r: 1.6, h: 2.4, kind: 'boulder' }, { x: 9, z: -75, r: 1.8, h: 2.6, kind: 'boulder' }, { x: -1, z: -100, r: 1.5, h: 2.2, kind: 'boulder' }, { x: -14, z: -122, r: 1.7, h: 2.5, kind: 'boulder' }, { x: 2, z: -138, r: 1.4, h: 2, kind: 'boulder' }],
@@ -920,14 +929,14 @@ const MOON_COURSE = {
       craters: [{ x: 12, z: -112, r: 6 }],
     },
     {
-      name: 'Flag Hill', par: 3, tip: 'The basket is up on a mound. Land on top; short throws roll back down.',
+      par: 3, tip: 'The basket is up on a mound. Land on top; short throws roll back down.',
       tee: [0, 0], basket: [2, -90], width: 15, ob: 13, greenR: 4,
       path: [[0, 0], [2, -90]],
       hills: [{ x: 2, z: -90, r: 14, h: 3.5 }],
       craters: [{ x: -10, z: -68, r: 4.5 }],
     },
     {
-      name: 'Earthrise Bomber', par: 4, tip: 'Huge and wide open under the Earth. In low gravity the Driver floats forever: let it rip twice, and dodge the craters.',
+      par: 4, tip: 'Huge and wide open under the Earth. In low gravity the Driver floats forever: let it rip twice, and dodge the craters.',
       tee: [0, 0], basket: [-8, -235], width: 20, ob: 19,
       path: [[0, 0], [0, -120], [-8, -235]],
       craters: [{ x: 19, z: -150, r: 7 }, { x: -22, z: -198, r: 6 }],
@@ -935,7 +944,7 @@ const MOON_COURSE = {
       landers: [{ x: 13, z: -84, yaw: -0.35 }],
     },
     {
-      name: 'Base Lights', par: 4, tip: 'Dogleg right past the base lights. A Right Curve (E) wraps around the boulders.',
+      par: 4, tip: 'Dogleg right past the base lights. A Right Curve (E) wraps around the boulders.',
       tee: [0, 0], basket: [36, -150], width: 15, ob: 13,
       path: [[0, 0], [0, -88], [36, -150]],
       pillars: [{ x: 12, z: -78, r: 2, h: 2.8, kind: 'boulder' }, { x: 18, z: -90, r: 1.8, h: 2.6, kind: 'boulder' }],
@@ -943,7 +952,7 @@ const MOON_COURSE = {
       craters: [{ x: -8, z: -112, r: 6 }],
     },
     {
-      name: 'Shadow Plain', par: 5, tip: 'The long one: a crater, a rille across the middle and another crater by the green.',
+      par: 5, tip: 'The long one: a crater, a rille across the middle and another crater by the green.',
       tee: [0, 0], basket: [-10, -262], width: 17, ob: 13,
       path: [[0, 0], [6, -110], [-4, -190], [-10, -262]],
       craters: [{ x: -9, z: -118, r: 8 }, { x: 10, z: -228, r: 6 }],
@@ -951,7 +960,7 @@ const MOON_COURSE = {
       pillars: [{ x: 12, z: -72, r: 1.5, h: 2.2, kind: 'boulder' }, { x: -14, z: -205, r: 1.6, h: 2.4, kind: 'boulder' }],
     },
     {
-      name: 'Landing Zone', par: 4, tip: 'Dogleg left to the landing pad green. Mind the crater rims at the corner.',
+      par: 4, tip: 'Dogleg left to the landing pad green. Mind the crater rims at the corner.',
       tee: [0, 0], basket: [-20, -160], width: 16, ob: 13,
       path: [[0, 0], [-4, -82], [-20, -160]],
       craters: [{ x: 9, z: -96, r: 6 }, { x: -18, z: -112, r: 5 }],
@@ -962,6 +971,7 @@ const MOON_COURSE = {
 };
 
 const COURSES = [PARK_COURSE, RIVER_COURSE, ICE_COURSE, LAVA_COURSE, MOON_COURSE];
+for (const c of COURSES) c.holes.forEach((h, i) => { h.name = HOLE_NAMES[c.world][i]; });
 
 // Open practice field used by tests (and handy for tuning discs). Not part of the round.
 const PRACTICE_HOLE = {
@@ -984,7 +994,7 @@ const COIN_R = 1.2;
 
 const COIN_SPOTS = {
   park: {
-    // Hole 3 (Fairy Ring): high in the maple tree beside the stuck orange driver (sky lob)
+    // Hole 3 (Sky High Snag): high in the maple tree beside the stuck orange driver (sky lob)
     hole: 2,
     x: -5.0,
     y: 9.6,
@@ -993,7 +1003,7 @@ const COIN_SPOTS = {
     proof: { disc: 'driver', height: 3, power: 0.43, yaw: -0.175, curve: 0 },
   },
   river: {
-    // Hole 5 (Footbridge): tucked in the alcove behind the waterfall (low Skimmer)
+    // Hole 5 (Footbridge Falls): tucked in the alcove behind the waterfall (low Skimmer)
     hole: 4,
     x: -10.0,
     y: 0.70,
@@ -1002,7 +1012,7 @@ const COIN_SPOTS = {
     proof: { disc: 'driver', height: 0, power: 0.28, yaw: -0.28, curve: 0 },
   },
   antarctica: {
-    // Hole 6 (Snow Ledge): inside the ice cave tunnel under the glacier ledge (low Skimmer)
+    // Hole 6 (Growl Ledge): inside the ice cave tunnel under the glacier ledge (low Skimmer)
     hole: 5,
     x: 10.5,
     y: 0.65,
@@ -1011,7 +1021,7 @@ const COIN_SPOTS = {
     proof: { disc: 'driver', height: 0, power: 0.72, yaw: 0.27, curve: 0 },
   },
   volcano: {
-    // Hole 5 (Steam Vent Gauntlet): floating high over the left edge of the lava river (Sky lob; lands dry in the left rough)
+    // Hole 5 (Shaky Ground): floating high over the left edge of the lava river (Sky lob; lands dry in the left rough)
     hole: 4,
     x: -12.7,
     y: 8.2,
@@ -1021,7 +1031,7 @@ const COIN_SPOTS = {
     proof: { disc: 'driver', height: 3, power: 0.80, yaw: -0.20, curve: 0 },
   },
   moon: {
-    // Hole 6 (Earthrise Bomber): floating just above the old lunar lander (floaty low-gravity High lob)
+    // Hole 6 (Skylight Bomber): floating just above the old lunar lander (floaty low-gravity High lob)
     hole: 5,
     x: 13.0,
     y: 9.0,
@@ -1031,6 +1041,148 @@ const COIN_SPOTS = {
     proof: { disc: 'driver', height: 2, power: 0.75, yaw: 0.20, curve: 0 },
   },
 };
+
+// ---- teesign.js ----
+// Tee signs: paints the face of the sign next to every tee (hole number, name, a top-down map of the real hole, and a
+// "Par N, X ft" line) in the look of each world: carved wood (Maple Park), mossy driftwood (Riverbend), icy plank (Antarctica),
+// scorched metal (Volcano), glowing screen (Moon). Pure canvas drawing: no coins or secrets are ever drawn on a sign.
+// The hole 9 sign of every world is scratched up too (its board is also torn and tilted where the 3D sign is built, game.js).
+
+const FT_PER_M = 3.28084;
+const signFeet = meters => Math.round(meters * FT_PER_M);
+const signLine = (par, meters) => `Par ${par}, ${signFeet(meters)} ft`;
+const SIGN_W = 800, SIGN_H = 640;
+const FONT = '"Trebuchet MS","Comic Sans MS","Marker Felt",system-ui,sans-serif';
+
+// map colours + ink per sign style
+const SIGN_STYLES = {
+  park: { label: 'carved wood', ink: '#3a200d', hi: 'rgba(255,226,170,.6)', badge: ['#e0a93f', '#5b3516', '#3a200d'], panel: '#4a2d14', line: '#f3dcae', lineBg: '#5b3516',
+    map: { ground: '#5e9f3f', fair: '#9ad56b', tree: '#1f5a27', treeHi: '#33803a', water: '#2f8fba', land: '#7cc35a', bridge: '#8a5a30', rock: '#9a978e', tee: '#efe8d8', ice: '#cfe9f6', ring: '#3a200d' }, water: 'Water' },
+  river: { label: 'mossy driftwood', ink: '#3b3120', hi: 'rgba(240,235,205,.5)', badge: ['#8fb55a', '#3f4f2a', '#26331a'], panel: '#4a4a34', line: '#eef0d4', lineBg: '#4d5a33',
+    map: { ground: '#78a84d', fair: '#a9d680', tree: '#2c6a34', treeHi: '#4a8f46', water: '#2f8fba', land: '#c9b97d', bridge: '#8a6d44', rock: '#8f8d84', tee: '#efe8d8', ice: '#cfe9f6', ring: '#26331a' }, water: 'Water' },
+  ice: { label: 'icy plank', ink: '#12395a', hi: 'rgba(255,255,255,.85)', badge: ['#ffffff', '#5aa6d6', '#12395a'], panel: '#3d86b5', line: '#ffffff', lineBg: '#3d86b5',
+    map: { ground: '#6fa6cc', fair: '#ffffff', tree: '#24608c', treeHi: '#5fa3d0', water: '#0f2f4a', land: '#dcecf7', bridge: '#8a6d44', rock: '#3f4756', tee: '#ffe08a', ice: '#3d9be0', ring: '#0f2f4a' }, water: 'Sea' },
+  lava: { label: 'scorched metal', ink: '#ffb347', hi: 'rgba(255,120,30,.55)', badge: ['#ff7a2a', '#2a1210', '#2a0e08'], panel: '#2a1c18', line: '#ffd9a0', lineBg: '#3a2019',
+    map: { ground: '#2e2724', fair: '#6e6661', tree: '#4b403b', treeHi: '#6b5a52', water: '#ff6a1c', land: '#6e6661', bridge: '#8a5a30', rock: '#8a8079', tee: '#d9d2c3', ice: '#14100f', ring: '#ff7a2a' }, water: 'Lava' },
+  moon: { label: 'glowing screen', ink: '#8dffe0', hi: 'rgba(60,255,200,.45)', badge: ['#06231d', '#58ffd0', '#8dffe0'], panel: '#06231d', line: '#bffff0', lineBg: '#06312a',
+    map: { ground: '#0b2a26', fair: '#1f6b5e', tree: '#2fb497', treeHi: '#58ffd0', water: '#020807', land: '#1f6b5e', bridge: '#58ffd0', rock: '#5fa89a', tee: '#bffff0', ice: '#0b2a26', ring: '#58ffd0' }, water: 'Rille' },
+};
+const signStyleFor = world => SIGN_STYLES[world === 'ice' ? 'ice' : world === 'lava' ? 'lava' : world === 'moon' ? 'moon' : world === 'river' ? 'river' : 'park'];
+
+const rrect = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
+const mulberry = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+// ----- backgrounds: one painter per world -----
+const BG = {
+  park(x, W, H, rnd) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#c18a50'); g.addColorStop(1, '#946236'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 1; i < 4; i++) { const y = H * i / 4; x.fillStyle = 'rgba(60,30,10,.5)'; x.fillRect(0, y - 2, W, 4); x.fillStyle = 'rgba(255,220,160,.25)'; x.fillRect(0, y + 2, W, 2); }
+    x.lineCap = 'round'; for (let i = 0; i < 150; i++) { const a = rnd() * W, b = rnd() * H, l = 60 + rnd() * 160; x.strokeStyle = `rgba(70,38,14,${0.1 + rnd() * 0.12})`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + l / 2, b + (rnd() - 0.5) * 8, a + l, b + (rnd() - 0.5) * 6); x.stroke(); }
+    for (const [kx, ky] of [[690, 120], [60, 590], [420, 30]]) for (let r = 18; r > 4; r -= 5) { x.strokeStyle = 'rgba(60,30,10,.35)'; x.lineWidth = 2; x.beginPath(); x.ellipse(kx, ky, r * 1.3, r * 0.8, 0.2, 0, 7); x.stroke(); }
+    x.lineWidth = 10; x.strokeStyle = 'rgba(70,36,12,.85)'; rrect(x, 12, 12, W - 24, H - 24, 14); x.stroke(); x.lineWidth = 3; x.strokeStyle = 'rgba(255,224,170,.55)'; rrect(x, 22, 22, W - 44, H - 44, 10); x.stroke(); },
+  river(x, W, H, rnd) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#c4b390'); g.addColorStop(1, '#9b8d70'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.lineCap = 'round'; for (let i = 0; i < 140; i++) { const a = rnd() * W, b = rnd() * H, l = 50 + rnd() * 150; x.strokeStyle = `rgba(80,66,42,${0.08 + rnd() * 0.12})`; x.lineWidth = 1 + rnd() * 2; x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(a + l / 2, b + (rnd() - 0.5) * 10, a + l, b + (rnd() - 0.5) * 6); x.stroke(); }
+    for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(${150 + rnd() * 40 | 0},${150 + rnd() * 30 | 0},${135 + rnd() * 30 | 0},.35)`; x.beginPath(); x.ellipse(rnd() * W, rnd() * H, 3 + rnd() * 5, 2 + rnd() * 3, rnd() * 3, 0, 7); x.fill(); }
+    x.lineWidth = 10; x.strokeStyle = 'rgba(70,56,34,.85)'; rrect(x, 12, 12, W - 24, H - 24, 18); x.stroke();
+    const moss = (cx, cy, n, sp) => { for (let i = 0; i < n; i++) { x.fillStyle = ['#5f8a3c', '#7aa84a', '#4d7a32'][i % 3]; x.beginPath(); x.ellipse(cx + (rnd() - 0.5) * sp, cy + (rnd() - 0.5) * sp * 0.45, 14 + rnd() * 24, 8 + rnd() * 12, rnd() * 3, 0, 7); x.fill(); } };
+    moss(110, 22, 9, 220); moss(W - 70, H - 20, 10, 240); moss(10, H / 2 + 60, 7, 70); moss(W / 2 + 40, H - 6, 8, 360); moss(W - 20, 40, 5, 60); },
+  ice(x, W, H, rnd) { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#dff4fd'); g.addColorStop(1, '#9bcbe8'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 1; i < 4; i++) { const y = H * i / 4; x.fillStyle = 'rgba(70,130,180,.35)'; x.fillRect(0, y - 2, W, 4); x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(0, y + 2, W, 2); }
+    for (let i = 0; i < 220; i++) { x.fillStyle = `rgba(255,255,255,${0.15 + rnd() * 0.35})`; x.beginPath(); x.arc(rnd() * W, rnd() * H, 1 + rnd() * 3, 0, 7); x.fill(); }
+    x.lineCap = 'round'; x.lineJoin = 'round'; for (let k = 0; k < 6; k++) { let a = rnd() * W, b = rnd() * H; x.beginPath(); x.moveTo(a, b); for (let j = 0; j < 5; j++) { a += (rnd() - 0.4) * 70; b += (rnd() - 0.4) * 50; x.lineTo(a, b); } x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 2; x.stroke(); x.strokeStyle = 'rgba(70,130,190,.35)'; x.lineWidth = 1; x.stroke(); }
+    x.lineWidth = 10; x.strokeStyle = 'rgba(255,255,255,.95)'; rrect(x, 12, 12, W - 24, H - 24, 22); x.stroke(); x.lineWidth = 3; x.strokeStyle = 'rgba(80,150,200,.6)'; rrect(x, 24, 24, W - 48, H - 48, 16); x.stroke(); },
+  lava(x, W, H, rnd) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#403935'); g.addColorStop(1, '#1d1917'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 320; i++) { x.fillStyle = `rgba(255,255,255,${rnd() * 0.05})`; x.fillRect(rnd() * W, rnd() * H, 40 + rnd() * 160, 1); }
+    const sc = x.createRadialGradient(W * 0.5, H * 1.05, 20, W * 0.5, H * 1.05, W * 0.75); sc.addColorStop(0, 'rgba(255,110,20,.6)'); sc.addColorStop(1, 'rgba(255,110,20,0)'); x.fillStyle = sc; x.fillRect(0, 0, W, H);
+    const so = x.createLinearGradient(0, 0, 0, H * 0.35); so.addColorStop(0, 'rgba(0,0,0,.45)'); so.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = so; x.fillRect(0, 0, W, H * 0.35);
+    for (let i = 0; i < 70; i++) { x.fillStyle = `rgba(${130 + rnd() * 40 | 0},${50 + rnd() * 30 | 0},20,${0.2 + rnd() * 0.3})`; x.beginPath(); x.arc(rnd() * W, rnd() * H, 1 + rnd() * 4, 0, 7); x.fill(); }
+    x.lineWidth = 12; x.strokeStyle = '#5e524c'; rrect(x, 10, 10, W - 20, H - 20, 10); x.stroke(); x.lineWidth = 3; x.strokeStyle = 'rgba(255,140,50,.55)'; rrect(x, 22, 22, W - 44, H - 44, 6); x.stroke();
+    for (const [a, b] of [[28, 28], [W - 28, 28], [28, H - 28], [W - 28, H - 28], [W / 2, 20], [W / 2, H - 20]]) { x.fillStyle = '#7a6c64'; x.beginPath(); x.arc(a, b, 9, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.4)'; x.beginPath(); x.arc(a - 3, b - 3, 3.5, 0, 7); x.fill(); } },
+  moon(x, W, H, rnd) { x.fillStyle = '#02100d'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = 'rgba(88,255,208,.07)'; x.lineWidth = 1; for (let a = 0; a < W; a += 40) { x.beginPath(); x.moveTo(a, 0); x.lineTo(a, H); x.stroke(); } for (let b = 0; b < H; b += 40) { x.beginPath(); x.moveTo(0, b); x.lineTo(W, b); x.stroke(); }
+    const v = x.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.85); v.addColorStop(0, 'rgba(88,255,208,.10)'); v.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+    x.save(); x.shadowColor = '#58ffd0'; x.shadowBlur = 16; x.lineWidth = 6; x.strokeStyle = '#58ffd0'; rrect(x, 14, 14, W - 28, H - 28, 22); x.stroke(); x.restore();
+    x.fillStyle = 'rgba(0,0,0,.28)'; for (let b = 0; b < H; b += 5) x.fillRect(0, b, W, 2); },
+};
+
+// text with the world's look (carved / glowing / molten)
+function ink(x, st, str, px, py, font, align = 'left', w) {
+  x.font = font; x.textAlign = align; x.textBaseline = 'middle';
+  if (st === SIGN_STYLES.moon || st === SIGN_STYLES.lava) { x.save(); x.shadowColor = st.hi; x.shadowBlur = st === SIGN_STYLES.moon ? 20 : 14; x.fillStyle = st.ink; x.fillText(str, px, py, w); x.fillText(str, px, py, w); x.restore(); return; }
+  x.fillStyle = st.hi; x.fillText(str, px + 2, py + 3, w); x.fillStyle = st.ink; x.fillText(str, px, py, w);
+}
+function fitFont(x, str, maxW, size, min, weight = '900') { let s = size; for (; s > min; s -= 2) { x.font = `${weight} ${s}px ${FONT}`; if (x.measureText(str).width <= maxW) break; } return s; }
+
+function drawMap(x, st, px, py, pw, ph, M) {
+  const C = st.map, counts = { trees: 0, water: 0, rocks: 0, craters: 0, ice: 0, islands: 0, bridges: 0, tee: 0, basket: 0, coins: 0 };
+  x.save(); rrect(x, px, py, pw, ph, 18); x.clip(); x.fillStyle = C.ground; x.fillRect(px, py, pw, ph);
+  // fit the hole (tee, basket and fairway) in the panel; +z is down the sign, the basket is up
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const [a, b] of M.path) { x0 = Math.min(x0, a); x1 = Math.max(x1, a); z0 = Math.min(z0, b); z1 = Math.max(z1, b); }
+  const m = Math.max(M.width / 2 + 9, 14), bw = x1 - x0 + 2 * m, bh = z1 - z0 + 2 * m, k = Math.min((pw - 16) / bw, (ph - 16) / bh), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  const P = (a, b) => [px + pw / 2 + (a - cx) * k, py + ph / 2 + (b - cz) * k];
+  const line = (pts, w, col, cap = 'round') => { x.lineCap = cap; x.lineJoin = 'round'; x.strokeStyle = col; x.lineWidth = w; x.beginPath(); pts.forEach(([a, b], i) => { const [u, v] = P(a, b); i ? x.lineTo(u, v) : x.moveTo(u, v); }); x.stroke(); };
+  line(M.path, Math.max(M.width * k, 9), C.fair);
+  for (const z of M.ice) { counts.ice++; if (z.pts) line(z.pts, Math.max(z.w * k, 4), C.ice); else { const [u, v] = P(z.x, z.z); x.fillStyle = C.ice; x.beginPath(); x.arc(u, v, Math.max(z.r * k, 3), 0, 7); x.fill(); } }
+  for (const r of M.water) { counts.water++; if (r.pts) line(r.pts, Math.max(r.w * k, 5), C.water); else { const [u, v] = P(r.x, r.z); x.fillStyle = C.water; x.beginPath(); x.arc(u, v, Math.max(r.r * k, 4), 0, 7); x.fill(); } }
+  for (const i of M.islands) { counts.islands++; const [u, v] = P(i.x, i.z); x.fillStyle = C.land; x.beginPath(); x.arc(u, v, Math.max(i.r * k, 4), 0, 7); x.fill(); }
+  for (const b of M.bridges) { counts.bridges++; line([b.a, b.c], Math.max(b.w * k, 5), C.bridge, 'butt'); }
+  for (const c of M.craters) { counts.craters++; const [u, v] = P(c.x, c.z); x.strokeStyle = 'rgba(0,0,0,.4)'; x.lineWidth = Math.max(c.r * 0.3 * k, 3); x.beginPath(); x.arc(u, v, Math.max(c.r * k, 5), 0, 7); x.stroke(); x.strokeStyle = 'rgba(255,255,255,.25)'; x.lineWidth = 1.5; x.stroke(); }
+  for (const r of M.rocks) { counts.rocks++; const [u, v] = P(r.x, r.z), rad = Math.max(r.r * k, 4.5); x.fillStyle = C.rock; x.strokeStyle = 'rgba(0,0,0,.45)'; x.lineWidth = 2; x.beginPath(); x.arc(u, v, rad, 0, 7); x.fill(); x.stroke(); x.fillStyle = 'rgba(255,255,255,.3)'; x.beginPath(); x.arc(u - rad * 0.3, v - rad * 0.3, rad * 0.4, 0, 7); x.fill(); }
+  for (const t of M.trees) { counts.trees++; const [u, v] = P(t.x, t.z), rad = Math.max(t.r * k, 5); x.fillStyle = C.tree; x.beginPath(); x.arc(u, v, rad, 0, 7); x.fill(); x.fillStyle = C.treeHi; x.beginPath(); x.arc(u - rad * 0.28, v - rad * 0.3, rad * 0.5, 0, 7); x.fill(); }
+  { const [u, v] = P(M.tee[0], M.tee[1]); counts.tee++; x.fillStyle = C.tee; x.strokeStyle = C.ring; x.lineWidth = 3; x.beginPath(); x.rect(u - 11, v - 8, 22, 16); x.fill(); x.stroke(); }
+  { const [u, v] = P(M.basket[0], M.basket[1]); counts.basket++; x.strokeStyle = '#ffffff'; x.lineWidth = 10; x.beginPath(); x.arc(u, v, 14, 0, 7); x.stroke(); x.fillStyle = '#e8322b'; x.beginPath(); x.arc(u, v, 10, 0, 7); x.fill(); x.fillStyle = '#ffffff'; x.beginPath(); x.arc(u, v, 4, 0, 7); x.fill(); x.strokeStyle = 'rgba(0,0,0,.6)'; x.lineWidth = 2; x.beginPath(); x.arc(u, v, 14.5, 0, 7); x.stroke(); }
+  x.restore(); x.lineWidth = 6; x.strokeStyle = st.panel; rrect(x, px, py, pw, ph, 18); x.stroke();
+  if (st === SIGN_STYLES.moon || st === SIGN_STYLES.lava) { x.save(); x.shadowColor = st.map.ring; x.shadowBlur = 10; x.lineWidth = 3; x.strokeStyle = st.map.ring; rrect(x, px, py, pw, ph, 18); x.stroke(); x.restore(); }
+  return counts;
+}
+
+// the claw gouges / glitches of a damaged (hole 9) sign
+function scratch(x, st, W, H, rnd) {
+  x.save(); x.beginPath(); x.rect(0, 184, W, 360); x.clip(); // gouges stay on the map band so the number, name and Par line stay readable
+  x.lineCap = 'round';
+  if (st === SIGN_STYLES.moon) {
+    for (let i = 0; i < 7; i++) { const y = 200 + rnd() * 300, h = 6 + rnd() * 20, dx = (rnd() - 0.5) * 70; x.drawImage(x.canvas, 0, y, W, h, dx, y, W, h); }
+    x.strokeStyle = 'rgba(255,90,90,.9)'; x.lineWidth = 3; for (let i = 0; i < 3; i++) { let a = 120 + rnd() * 500, b = 40; x.beginPath(); x.moveTo(a, b); for (let j = 0; j < 7; j++) { a += (rnd() - 0.5) * 80; b += 80 + rnd() * 20; x.lineTo(a, b); } x.stroke(); }
+    x.fillStyle = '#000'; for (let i = 0; i < 30; i++) x.fillRect(rnd() * W, rnd() * H, 6 + rnd() * 10, 3); x.restore(); return; }
+  const dark = st === SIGN_STYLES.ice ? 'rgba(60,110,160,.9)' : st === SIGN_STYLES.lava ? 'rgba(255,170,90,.95)' : 'rgba(40,20,8,.85)', light = st === SIGN_STYLES.ice ? 'rgba(255,255,255,.95)' : st === SIGN_STYLES.lava ? 'rgba(20,10,8,.85)' : 'rgba(255,225,170,.8)';
+  for (let k = 0; k < 4; k++) { const ox = 150 + k * 70; x.beginPath(); x.moveTo(ox + 10, 40); x.bezierCurveTo(ox + 70, 190, ox + 20, 420, ox + 120, H - 30); x.strokeStyle = dark; x.lineWidth = 11 - k; x.stroke(); x.strokeStyle = light; x.lineWidth = 3; x.stroke(); }
+  for (let k = 0; k < 6; k++) { const a = 60 + rnd() * 600, b = 60 + rnd() * 500; x.beginPath(); x.moveTo(a, b); x.lineTo(a + 70 + rnd() * 60, b + 40 + rnd() * 50); x.strokeStyle = dark; x.lineWidth = 5; x.stroke(); }
+  x.restore();
+}
+
+// Paint the whole face. model = { path: [[x,z]], width, tee: [x,z], basket: [x,z], trees: [{x,z,r}], water: [{pts,w}|{x,z,r}], islands, bridges, rocks, craters, ice } in sign space
+// (the first leg runs up the sign). info = { n, name, par, meters, damaged, seed }. Returns what was drawn.
+function drawTeeSign(canvas, world, info, model) {
+  const W = canvas.width = SIGN_W, H = canvas.height = SIGN_H, x = canvas.getContext('2d'), st = signStyleFor(world), rnd = mulberry(info.seed || 1);
+  BG[world === 'ice' ? 'ice' : world === 'lava' ? 'lava' : world === 'moon' ? 'moon' : world === 'river' ? 'river' : 'park'](x, W, H, rnd);
+  // number badge + name
+  x.fillStyle = st.badge[0]; x.strokeStyle = st.badge[1]; x.lineWidth = 9; x.beginPath(); x.arc(100, 100, 62, 0, 7); x.fill(); x.stroke();
+  if (st === SIGN_STYLES.moon) { x.save(); x.shadowColor = '#58ffd0'; x.shadowBlur = 14; x.stroke(); x.restore(); }
+  x.fillStyle = st.badge[2]; x.font = `900 94px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(info.n), 100, 104);
+  const nx0 = 186, nx1 = info.damaged ? 575 : 765, maxW = nx1 - nx0, cxn = (nx0 + nx1) / 2;
+  const one = fitFont(x, info.name, maxW, 88, 20), words = info.name.split(' ');
+  let best = null; for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' '), b = words.slice(i).join(' '), f = Math.min(fitFont(x, a, maxW, 72, 20), fitFont(x, b, maxW, 72, 20)); if (!best || f > best.f) best = { a, b, f }; }
+  if (best && best.f > one * 0.8) { ink(x, st, best.a, cxn, 64, `900 ${best.f}px ${FONT}`, 'center', maxW); ink(x, st, best.b, cxn, 64 + best.f * 1.02, `900 ${best.f}px ${FONT}`, 'center', maxW); }
+  else ink(x, st, info.name, cxn, 100, `900 ${one}px ${FONT}`, 'center', maxW);
+  // map panel + legend
+  const counts = drawMap(x, st, 36, 188, 520, 342, model);
+  const rows = [['tee', 'Tee'], ['basket', 'Basket']]; if (counts.trees) rows.push(['tree', 'Trees']); if (counts.water) rows.push(['water', st.water]); if (counts.rocks) rows.push(['rock', 'Rocks']); if (counts.craters) rows.push(['crater', 'Craters']); if (counts.ice) rows.push(['ice', 'Ice']);
+  rows.slice(0, 6).forEach(([kind, label], i) => { const y = 222 + i * 52, C = st.map; x.lineWidth = 3; x.strokeStyle = C.ring;
+    if (kind === 'tee') { x.fillStyle = C.tee; x.beginPath(); x.rect(588, y - 8, 24, 16); x.fill(); x.stroke(); }
+    else if (kind === 'basket') { x.fillStyle = '#e8322b'; x.strokeStyle = '#fff'; x.lineWidth = 5; x.beginPath(); x.arc(600, y, 10, 0, 7); x.fill(); x.stroke(); }
+    else if (kind === 'tree') { x.fillStyle = C.tree; x.beginPath(); x.arc(600, y, 11, 0, 7); x.fill(); x.fillStyle = C.treeHi; x.beginPath(); x.arc(597, y - 3, 5, 0, 7); x.fill(); }
+    else if (kind === 'water') { x.fillStyle = C.water; x.beginPath(); x.roundRect(587, y - 8, 26, 16, 8); x.fill(); x.stroke(); }
+    else if (kind === 'rock') { x.fillStyle = C.rock; x.beginPath(); x.arc(600, y, 10, 0, 7); x.fill(); x.stroke(); }
+    else if (kind === 'crater') { x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 4; x.beginPath(); x.arc(600, y, 10, 0, 7); x.stroke(); }
+    else { x.fillStyle = C.ice; x.beginPath(); x.roundRect(587, y - 8, 26, 16, 6); x.fill(); x.stroke(); }
+    ink(x, st, label, 626, y + 1, `800 34px ${FONT}`, 'left', 160); });
+  // par + distance line
+  x.fillStyle = st.lineBg; rrect(x, 36, 544, W - 72, 74, 22); x.fill(); x.lineWidth = 4; x.strokeStyle = st.badge[1]; x.stroke();
+  const line = signLine(info.par, info.meters); const lf = fitFont(x, line, W - 120, 70, 24);
+  x.font = `900 ${lf}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = st.line;
+  if (st === SIGN_STYLES.moon || st === SIGN_STYLES.lava) { x.save(); x.shadowColor = st.line; x.shadowBlur = 12; x.fillText(line, W / 2, 582); x.restore(); } else x.fillText(line, W / 2, 582);
+  if (info.damaged) scratch(x, st, W, H, rnd);
+  return { ...counts, line, legend: rows.map(r => r[1]) };
+}
 
 // ---- game.js ----
 
@@ -1163,7 +1315,6 @@ const MAT = {
   fairway: new THREE.MeshLambertMaterial({ color: 0x6cc04a }),
   green: new THREE.MeshLambertMaterial({ color: 0x80d95b }),
   tee: new THREE.MeshLambertMaterial({ color: 0xb8b0a2 }),
-  sign: new THREE.MeshLambertMaterial({ color: 0x2b5d8a }),
   wood: new THREE.MeshLambertMaterial({ color: 0x5b4632 }),
   trunk: new THREE.MeshLambertMaterial({ color: 0x6b4a2f }),
   leaves: [0x2f7d32, 0x3a8f3a, 0x276b2b].map(c => new THREE.MeshLambertMaterial({ color: c })),
@@ -1459,16 +1610,17 @@ MAT.skirt = patchDetail(new THREE.MeshLambertMaterial({ color: 0x3b2b1c }), 'ski
 GEO.obStake = new THREE.CylinderGeometry(0.035, 0.05, 1.05, 6).translate(0, 0.375, 0);
 // Basket footing: a little concrete collar the pole stands in
 GEO.basketFoot = DETAIL.lumpy(new THREE.CylinderGeometry(0.26, 0.33, 0.2, 12).translate(0, 0.02, 0), 0.015, 6, { xz: true });
-// Tee sign: wooden frame + little roof around the board
-GEO.signFrame = [[1.32, 0.09, 0.12, 0, 0.445], [1.32, 0.09, 0.12, 0, -0.445], [0.09, 0.98, 0.12, 0.615, 0], [0.09, 0.98, 0.12, -0.615, 0]].map(([w, h, d, x, y]) => new THREE.BoxGeometry(w, h, d).translate(x, y, 0));
-GEO.signRoof = new THREE.BoxGeometry(1.5, 0.07, 0.36).translate(0, 0.56, 0.04);
-// the frame, roof and post as ONE geometry (one draw instead of six), in the board's space; the board itself: 5 plain faces in one group + the map face
-GEO.signWood = mergeKeep([...GEO.signFrame, GEO.signRoof, new THREE.CylinderGeometry(0.05, 0.06, 1.0).translate(0, -0.8, 0.05)]);
+// Tee sign parts (shared by every hole's sign; the board and its painted face are built per hole in buildTeeSign)
+GEO.signPost = new THREE.CylinderGeometry(0.075, 0.095, 1, 8).translate(0, 0.5, 0);
+GEO.signStone = DETAIL.lumpy(new THREE.DodecahedronGeometry(0.3, 0), 0.03, 3);
+GEO.signRivet = new THREE.SphereGeometry(0.045, 8, 6);
+GEO.signBox = new THREE.BoxGeometry(1, 1, 1);
+GEO.signSplinter = new THREE.ConeGeometry(0.07, 0.4, 5);
+GEO.signBase = new THREE.CylinderGeometry(0.55, 0.65, 0.12, 16).translate(0, 0.06, 0);
 // basket chains: 14 curved tubes merged into one geometry (same for every basket)
 GEO.chains = mergeKeep(Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * Math.PI * 2;
   const top = new THREE.Vector3(Math.cos(a) * BK.trayR * 0.85, BK.bandY, Math.sin(a) * BK.trayR * 0.85), bot = new THREE.Vector3(Math.cos(a) * 0.09, BK.trayY + 0.05, Math.sin(a) * 0.09);
   const mid = top.clone().lerp(bot, 0.5); mid.x *= 1.25; mid.z *= 1.25; return new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(top, mid, bot), 8, 0.012, 4); }));
-GEO.signBoard = new THREE.BoxGeometry(1.2, 0.8, 0.08); GEO.signBoard.clearGroups(); GEO.signBoard.addGroup(0, 30, 0); GEO.signBoard.addGroup(30, 6, 1);
 // Tee slab: worn concrete with rounded, chipped edges, a scuffed run-up and a hidden 0.2 m footing so it never floats on a slope
 function teeSlabGeo() {
   const g = new THREE.BoxGeometry(2.2, 0.32, 4, 11, 1, 20).translate(0, -0.1, 0), p = g.attributes.position, col = [], c = new THREE.Color();
@@ -1524,7 +1676,6 @@ Object.assign(MAT, { fallBark: new THREE.MeshLambertMaterial({ map: BARK_TEX }),
 patchDetail(MAT.rock, 'rock', { breakup: 0.45, scale: 1.6, coat: 0.85, coatUp: 0.45, foot: 0.4, footH: 0.12 });
 patchDetail(MAT.wood, 'wood', { breakup: 0.3, scale: 2, streak: 0.3, stretch: [9, 0.6, 9], foot: 0.5, footH: 0.25 });
 patchDetail(MAT.plank, 'plank', { breakup: 0.35, scale: 2, streak: 0.3, stretch: [1.2, 9, 9], coat: 0.25, coatUp: 0.9 });
-patchDetail(MAT.sign, 'sign', { breakup: 0.18, scale: 3, chip: 0.25 });
 patchDetail(MAT.obPost, 'obPost', { breakup: 0.12, scale: 4, band: [0.62, 0.76, 0, 1], foot: 0.7, footH: 0.22 });
 patchDetail(MAT.yellow, 'tray', { breakup: 0.12, scale: 5, chip: 0.45 });
 patchDetail(MAT.metal, 'metal', { breakup: 0.12, scale: 3, foot: 0.45, footH: 0.22 });
@@ -1729,6 +1880,59 @@ function buildScenery(group, { samples, inBoundsR, distToPlay, inHull, groundY, 
 // Moon: the base and the ruins never share a hole; the ruins' glow still builds by hole number on the three holes they appear (3, 6, 9).
 const SPECIAL_HOLES = { shipwreck: [0, 3, 7], pillars: [1, 4, 7], moonbase: [0, 3, 6], ruins: [2, 5, 8] };
 function SPOT(marks, name, spots) { const v = spots[marks.slot || 0]; (marks.spots || (marks.spots = {}))[name] = [v[0], v[1]]; return v; }
+// ---------- Tee signs: one beside every tee (number, name, a map of the hole, par + feet), styled per world; hole 9's is damaged ----------
+const SIGNM = {}; // frame materials per world, built on first use and kept for the whole session
+function signMats() {
+  if (SIGNM.park) return SIGNM;
+  const keep = m => { m.userData.keep = true; return m; }, lam = c => keep(new THREE.MeshLambertMaterial({ color: c })), std = (c, mt, ro) => keep(new THREE.MeshStandardMaterial({ color: c, metalness: mt, roughness: ro }));
+  Object.assign(SIGNM, {
+    park: { body: lam(0x7a4e28), post: lam(0x5b3a1e), roof: lam(0x4a2f18) },
+    river: { body: lam(0x8c7f64), post: lam(0x7a6e56), stone: lam(0x8f8d84), moss: lam(0x5f8a3c) },
+    ice: { body: keep(new THREE.MeshPhongMaterial({ color: 0xbfe4f5, specular: 0xffffff, shininess: 70 })), post: keep(new THREE.MeshPhongMaterial({ color: 0xa9dcf5, specular: 0xffffff, shininess: 80, flatShading: true })), snow: lam(0xf6faff) },
+    lava: { body: std(0x2b2624, 0.7, 0.45), post: std(0x3a322f, 0.6, 0.5), rivet: std(0x8a7c74, 0.8, 0.3), glow: keep(new THREE.MeshBasicMaterial({ color: 0xff7a2a, toneMapped: false })) },
+    moon: { body: std(0x10181a, 0.5, 0.5), post: std(0xb9c2c8, 0.8, 0.3), glow: keep(new THREE.MeshBasicMaterial({ color: 0x58ffd0, toneMapped: false })) },
+  });
+  return SIGNM;
+}
+const SIGN_BW = 2.6, SIGN_BH = 2.08, SIGN_Y00 = 0.62; // board size (m) and the height of its bottom edge
+function buildTeeSign({ world, n, name, par, meters, damaged, model, seed, lift = 0 }) {
+  const SIGN_Y0 = SIGN_Y00 + lift; // a lifted sign (taller posts) keeps clear of the height slider on the high water-hole camera
+  const M = signMats()[world === 'ice' ? 'ice' : world === 'lava' ? 'lava' : world === 'moon' ? 'moon' : world === 'river' ? 'river' : 'park'], kind = world === 'ice' || world === 'lava' || world === 'moon' || world === 'river' ? world : 'park';
+  const cv = document.createElement('canvas'), drawn = drawTeeSign(cv, world, { n, name, par, meters, damaged, seed }, model);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const faceMat = kind === 'moon' ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshLambertMaterial({ map: tex });
+  const BW = SIGN_BW, BH = SIGN_BH, root = new THREE.Group(), add = (geo, mat, x, y, z, sx = 1, sy = 1, sz = 1, parent = root) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; parent.add(m); return m; };
+  // the board outline: a rectangle, or (damaged) with its top-right corner torn off in jagged splinters
+  const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(BW, 0);
+  if (damaged) { shape.lineTo(BW, BH * 0.7); for (const [a, b] of [[0.97, 0.77], [0.93, 0.74], [0.9, 0.84], [0.86, 0.81], [0.83, 0.92], [0.79, 0.89], [0.76, 1]]) shape.lineTo(BW * a, BH * b); }
+  else { shape.lineTo(BW, BH); }
+  shape.lineTo(0, BH); shape.closePath();
+  const thick = kind === 'moon' ? 0.1 : 0.15, body = new THREE.ExtrudeGeometry(shape, { depth: thick, bevelEnabled: false }), face = new THREE.ShapeGeometry(shape);
+  body.translate(-BW / 2, -BH / 2, -thick / 2); face.translate(-BW / 2, -BH / 2, 0);
+  const uv = face.attributes.uv, ps = face.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, (ps.getX(i) + BW / 2) / BW, (ps.getY(i) + BH / 2) / BH);
+  // the board hangs from a pivot near its top-left corner (so the damaged one can sag from a single nail)
+  const px = -BW / 2 + 0.25, py = SIGN_Y0 + BH - 0.2, pivot = new THREE.Group(); pivot.position.set(px, py, 0); root.add(pivot);
+  const bodyM = add(body, M.body, -px, SIGN_Y0 + BH / 2 - py, 0, 1, 1, 1, pivot), faceM = add(face, faceMat, -px, SIGN_Y0 + BH / 2 - py, thick / 2 + 0.004, 1, 1, 1, pivot); faceM.castShadow = false;
+  if (damaged) { pivot.rotation.z = -0.3; pivot.rotation.y = 0.08; }
+  const postX = kind === 'moon' ? [0] : [-BW / 2 + 0.3, BW / 2 - 0.3], postH = SIGN_Y0 + BH + 0.2;
+  postX.forEach((x, i) => {
+    const snapped = damaged && i === 1;
+    const post = add(GEO.signPost, M.post, x, -0.35, -thick / 2 - 0.07, 1, snapped ? 1.25 : (postH + 0.35) * (kind === 'moon' ? 0.9 : 1), 1);
+    if (kind === 'river') post.rotation.z = (i ? -1 : 1) * 0.05;
+    if (snapped) add(GEO.signSplinter, M.post, x, 0.95, -thick / 2 - 0.07, 1.3, 1, 1.3).rotation.z = 0.35;
+  });
+  if (kind === 'park' && !damaged) { const roof = add(GEO.signBox, M.roof, 0, SIGN_Y0 + BH + 0.2, -0.02, BW + 0.35, 0.09, 0.5); roof.rotation.x = 0.12; }
+  if (kind === 'river') { for (const [x, z, s] of [[-1.0, 0.25, 1.1], [-0.65, 0.45, 0.8], [1.05, 0.3, 0.95], [0.8, 0.5, 0.7]]) add(GEO.signStone, M.stone, x, 0.1, z, s * 1.3, s * 0.8, s);
+    add(GEO.signStone, M.moss, -0.5, SIGN_Y0 + BH + 0.05, 0, 3.6, 0.5, 1.2, pivot).position.set(-0.5 - px, SIGN_Y0 + BH + 0.03 - py, 0); add(GEO.signStone, M.moss, 0.6, SIGN_Y0 + 0.02, 0.1, 2.2, 0.4, 0.9, pivot).position.set(0.6 - px, SIGN_Y0 + 0.02 - py, 0.12); }
+  if (kind === 'ice') { add(GEO.snowCap, MAT.snowCap, 0, SIGN_Y0 + BH + 0.02, 0, BW * 1.95, 1.7, 0.55, pivot).position.set(-px, SIGN_Y0 + BH + 0.02 - py, 0); add(GEO.icicles, MAT.iceSolid, 0, SIGN_Y0 + 0.03, thick / 2, BW * 0.5, 1.7, 1, pivot).position.set(-px, SIGN_Y0 + 0.03 - py, thick / 2 + 0.02); }
+  if (kind === 'lava') { for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) add(GEO.signRivet, M.rivet, 0, 0, 0, 1.4, 1.4, 1.4, pivot).position.set(sx * (BW / 2 - 0.1) - px, SIGN_Y0 + BH / 2 + sy * (BH / 2 - 0.1) - py, thick / 2 + 0.03);
+    add(GEO.signBox, M.glow, 0, 0, 0, BW - 0.3, 0.05, 0.02, pivot).position.set(-px, SIGN_Y0 + 0.06 - py, thick / 2 + 0.03); }
+  if (kind === 'moon') { add(GEO.signBase, M.post, 0, 0, -0.1); const glow = add(GEO.signBox, M.glow, 0, 0, 0, BW + 0.12, BH + 0.12, 0.02, pivot); glow.position.set(-px, SIGN_Y0 + BH / 2 - py, -thick / 2 - 0.02); glow.castShadow = false; add(GEO.signPost, M.post, 0.7, 0, 0, 0.5, 0.5, 0.5, pivot).position.set(-px + 1.0, SIGN_Y0 + BH - py, -0.1); }
+  if (damaged) add(GEO.signBox, M.body, 0.9, 0.05, 0.55, 0.55, 0.06, 0.32).rotation.set(0.1, 0.5, 0.05); // a torn-off splinter of board in the grass
+  const corners = [[-BW / 2, -BH / 2], [BW / 2, -BH / 2], [BW / 2, BH / 2], [-BW / 2, BH / 2]].map(([x, y]) => new THREE.Vector3(x, y, 0));
+  return { root, face: faceM, corners, postX, counts: drawn, canvas: cv };
+}
+
 function makeHole(data, index) {
   const v2 = ([x, z]) => new THREE.Vector2(x, z);
   const hills = data.hills || [], craters = (data.craters || []).map(c => ({ rim: 1, ...c, w: c.r * 0.32 }));
@@ -1983,23 +2187,52 @@ function makeHole(data, index) {
     im.count = k; group.add(im);
   }
   // Tee pad + sign, turned to face the first leg
+  let tSign = null;
   {
     const yaw = Math.atan2(teeAim.x - tee.x, -(teeAim.z - tee.z));
     const pad = new THREE.Group();
     const slab = new THREE.Mesh(teeSlabGeo(), MAT.teeV); slab.position.set(0, 0.06, 0.8); slab.receiveShadow = true; pad.add(slab);
-    const map = (() => { // the board's face: a painted plan of this hole (fairway, tee, basket), no words
-      const c = document.createElement('canvas'); c.width = 192; c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#2b5d8a'; x.fillRect(0, 0, 192, 128);
-      x.strokeStyle = '#e9f1f7'; x.lineWidth = 5; x.strokeRect(6, 6, 180, 116);
-      const up = new THREE.Vector3(0, 1, 0), pts = samples.map(q => new THREE.Vector3(q.x - tee.x, 0, q.y - tee.z).applyAxisAngle(up, yaw));
-      let mx = 1; for (const q of pts) mx = Math.max(mx, Math.abs(q.x) * 1.5, -q.z); const P = q => [96 - q.x / mx * 100, 112 + q.z / mx * 96]; // drawn on the face toward the tee (mirrored)
-      x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#7cc35a'; x.lineWidth = 16; x.beginPath(); pts.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](...P(q))); x.stroke();
-      x.strokeStyle = '#ffffff'; x.lineWidth = 2; x.setLineDash([5, 5]); x.stroke(); x.setLineDash([]);
-      const [ex, ey] = P(pts[pts.length - 1]); x.fillStyle = '#ffd23f'; x.beginPath(); x.arc(ex, ey, 7, 0, 7); x.fill(); x.fillStyle = '#c9ced6'; x.fillRect(ex - 1.5, ey - 16, 3, 12);
-      const [tx, ty] = P(pts[0]); x.fillStyle = '#b8b0a2'; x.fillRect(tx - 6, ty - 8, 12, 14);
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ map: t }); })();
-    const sign = new THREE.Mesh(GEO.signBoard, [MAT.sign, map]); sign.position.set(-3.2, 1.2, 3.5); sign.castShadow = true; pad.add(sign);
-    const wood = new THREE.Mesh(GEO.signWood, MAT.wood); wood.position.copy(sign.position); wood.castShadow = true; pad.add(wood); // frame + roof + post
-    const pskirt = new THREE.Mesh(GEO.skirt, MAT.skirt); pskirt.scale.set(0.22, 0.6, 0.22); pskirt.position.set(-3.2, 0.0, 3.55); pad.add(pskirt);
+    if (index !== 99) { // every real hole has a tee sign (not the practice field): number, name, a map of this hole, par + feet
+      const UP = new THREE.Vector3(0, 1, 0), rot = (px, pz) => { const v = new THREE.Vector3(px - tee.x, 0, pz - tee.z).applyAxisAngle(UP, yaw); return [v.x, v.z]; };
+      const pts = (arr, step = 1) => arr.filter((_, i) => i % step === 0 || i === arr.length - 1).map(q => rot(q.x, q.y));
+      const model = { path: pts(samples, 3), width: data.width, tee: rot(tee.x, tee.z), basket: rot(basket.x, basket.z),
+        trees: trees.filter(q => !q.border).map(q => { const [x, z] = rot(q.x, q.z); return { x, z, r: 1.5 * (q.s || 1) }; }),
+        water: [...rivers.map(r => ({ pts: pts(r.samples, 2), w: r.w })), ...ponds.map(q => { const [x, z] = rot(q.x, q.z); return { x, z, r: q.r }; })],
+        islands: islands.map(q => { const [x, z] = rot(q.x, q.z); return { x, z, r: q.r }; }),
+        bridges: (data.bridges || []).map(b => ({ a: rot(b.from[0], b.from[1]), c: rot(b.to[0], b.to[1]), w: b.w })),
+        rocks: [...(data.rocks || []).map(q => ({ x: q.x, z: q.z, r: 0.9 * (q.s || 1) })), ...solids.filter(q => q.kind !== 'station').map(q => ({ x: q.x, z: q.z, r: q.r }))].map(q => { const [x, z] = rot(q.x, q.z); return { x, z, r: q.r }; }),
+        craters: craters.map(q => { const [x, z] = rot(q.x, q.z); return { x, z, r: q.r }; }),
+        ice: (data.icePatches || []).map(q => q.pts ? { pts: q.pts.map(([x, z]) => rot(x, z)), w: q.w } : (([x, z]) => ({ x, z, r: q.r }))(rot(q.x, q.z))) };
+      // Where it stands: just left of the first leg, about 6 m past the tee, turned to face the tee camera (6 m behind the disc). A spot that
+      // would sit in water, out of bounds, on a tree/rock/story prop or hide a story prop behind it loses to the mirrored (right) side or a nearby spot.
+      const story = COURSE.story?.holes?.[index] || {}, sPts = [story.at, story.to, story.peekTree, ...(story.track || []), ...(story.ledges || [])].filter(Boolean).map(([x, z]) => rot(x, z));
+      const blockers = [...trees.filter(q => !q.border).map(q => rot(q.x, q.z)), ...solids.map(q => rot(q.x, q.z)), ...(data.rocks || []).map(q => rot(q.x, q.z)), ...(data.fences || []).flatMap(f => [f.from, f.to].map(([x, z]) => rot(x, z)))];
+      const wetView = rivers.length + ponds.length > 0, pcam = new THREE.PerspectiveCamera(72, 390 / 844, 0.1, 500); // the aim camera on a phone: 6 m back / 2.8 m up, or 7.5 / 5.2 on water holes
+      pcam.position.set(0, wetView ? 5.2 : 2.8, wetView ? 7.5 : 6); pcam.lookAt(0, wetView ? -0.3 : 0.2, wetView ? -20 : -16); pcam.updateMatrixWorld(true);
+      const toWorld = (lx, lz) => new THREE.Vector3(lx, 0, lz).applyAxisAngle(UP, -yaw).add(tee);
+      const spotCost = (cx, cz, lift = 0) => { const a = Math.atan2(-cx, 6 - cz); let c = 0;
+        for (const s of [-1.5, -0.75, 0, 0.75, 1.5]) { const w = toWorld(cx + s * Math.cos(a), cz - s * Math.sin(a)); if (isWater(w.x, w.z)) c += 10; if (isOB(w.x, w.z)) c += 4; }
+        const wl = toWorld(cx - 1.3 * Math.cos(a), cz + 1.3 * Math.sin(a)), wr = toWorld(cx + 1.3 * Math.cos(a), cz - 1.3 * Math.sin(a)); if (Math.abs(groundY(wl.x, wl.z) - groundY(wr.x, wr.z)) > 0.7) c += 2;
+        for (const [x, z] of blockers) if (Math.hypot(x - cx, z - cz) < 3.2) c += 6;
+        for (const [x, z] of sPts) { if (Math.hypot(x - cx, z - cz) < 4.5) c += 8; if (z < cz && Math.abs(Math.atan2(cx, 6 - cz) - Math.atan2(x, 6 - z)) < 0.17) c += 8; }
+        // where it lands on a 390x844 phone screen, using the same camera the aim view uses (higher on water holes): keep it whole, off the HUD
+        const sx = (lx, ly, lz) => { const v = new THREE.Vector3(lx, ly, lz).project(pcam); return [(v.x + 1) * 195, (1 - v.y) * 422]; };
+        const q = [-1, 1].flatMap(s => [SIGN_Y00 + lift - 0.2, SIGN_Y00 + lift + SIGN_BH + 0.3].map(y => sx(cx + s * (SIGN_BW / 2 + 0.2) * Math.cos(a), y, cz - s * (SIGN_BW / 2 + 0.2) * Math.sin(a))));
+        const bx0 = Math.min(...q.map(v => v[0])), bx1 = Math.max(...q.map(v => v[0])), by0 = Math.min(...q.map(v => v[1])), by1 = Math.max(...q.map(v => v[1]));
+        if (bx0 < 6 || bx1 > 384) c += 10;
+        for (const [hx0, hy0, hx1, hy1] of [[310, 484, 376, 720], [0, 0, 165, 260], [185, 0, 390, 60], [0, 722, 390, 844]]) if (bx0 < hx1 && bx1 > hx0 && by0 < hy1 && by1 > hy0) c += 6;
+        return c; };
+      let S0 = null, bestCost = 1e9, sLift = 0; const damagedHole = index === 8, lat = damagedHole ? 0.86 : 1; // the sagging hole-9 sign leans out, so it stands a bit closer in
+      search: for (const [cx0, cz] of [[-2.5, -6.5], [2.5, -6.5], [-2.6, -7.5], [2.6, -7.5], [-2.4, -5.5], [2.4, -5.5], [-2.7, -8.5], [2.7, -8.5], [-2.2, -4.5], [2.2, -4.5], [-2.8, -10], [2.8, -10], [-3, -12], [3, -12]]) for (const lf of [0, 0.45, 0.9]) {
+        const cx = cx0 * lat, c = spotCost(cx, cz, lf); if (c < bestCost) { bestCost = c; S0 = { x: cx, z: cz }; sLift = lf; if (!c) break search; } }
+      const ry = Math.atan2(-S0.x, 6 - S0.z), straight = Math.hypot(basket.x - tee.x, basket.z - tee.z);
+      const wp = toWorld(S0.x, S0.z), gy = groundY(wp.x, wp.z) - tee.y;
+      const sign = buildTeeSign({ world: WORLD.id, n: index + 1, name: data.name, par: data.par, meters: straight, damaged: index === 8, model, seed: index * 131 + 7, lift: sLift });
+      sign.root.position.set(S0.x, gy, S0.z); sign.root.rotation.y = ry; pad.add(sign.root);
+      sign.posts = sign.postX.map(px => { const lx = S0.x + px * Math.cos(ry), lz = S0.z - px * Math.sin(ry), w = new THREE.Vector3(lx, 0, lz).applyAxisAngle(UP, -yaw).add(tee); return { x: w.x, z: w.z }; });
+      // no collider on purpose: discs fly through the sign, so it can never change a throw (the collision lock stays identical)
+      tSign = Object.assign(sign, { spot: { x: S0.x, z: S0.z, cost: bestCost, lift: sLift }, n: index + 1, name: data.name, par: data.par, meters: straight, ft: signFeet(straight), line: signLine(data.par, straight), damaged: index === 8, world: WORLD.id });
+    }
     pad.position.copy(tee); pad.rotation.y = -yaw; group.add(pad);
   }
   // Trees as instanced meshes (cheap on phones), one set per tree style, each tree with its own tint. In Maple Park about a
@@ -2376,7 +2609,7 @@ function makeHole(data, index) {
   // Sun follows the hole so shadows cover it
   const mid = curve.getPoint(0.5);
   const span = Math.max(70, length * 0.65 + 20);
-  return { data, index, par: data.par, name: data.name, tip: data.tip || '', tee, basket, teeAim, trees, groundY: physY, terrainY: groundY, distToPath: distToPlay, isOB, isWater, hasWater: rivers.length + ponds.length > 0, drop, inBoundsR, length, group, mid, span, surface, solids, arches, iceCaves, landers, banks, segs, penguins, frogs, vents, ventFx, plume, anger, volcano };
+  return { sign: tSign, data, index, par: data.par, name: data.name, tip: data.tip || '', tee, basket, teeAim, trees, groundY: physY, terrainY: groundY, distToPath: distToPlay, isOB, isWater, hasWater: rivers.length + ponds.length > 0, drop, inBoundsR, length, group, mid, span, surface, solids, arches, iceCaves, landers, banks, segs, penguins, frogs, vents, ventFx, plume, anger, volcano };
 }
 
 // A believable island from overlapping island circles (looks only: the dry land is still exactly the union of the circles):
@@ -5538,6 +5771,14 @@ window.__game = {
     return all[0] ? { x: all[0].x, z: all[0].z, tx: T.x, tz: T.z } : null; },
   fastForward() { let n = 0; while (S.phase === 'flying' && n++ < 60 * 40) updateFlight(1 / 60); finishSplash(); return this.state(); },
   stepFlight(n = 1) { let i = 0; while (S.phase === 'flying' && i++ < n) updateFlight(1 / 60); return this.state(); },
+  teeSign: () => { const s = H.sign; if (!s) return null; snapCamera(); camera.position.copy(camPos); camera.lookAt(camLook); camera.updateMatrixWorld(true); H.group.updateMatrixWorld(true); // test only: put the camera where the tee view would settle
+    const pts = s.corners.map(c => { const w = c.clone(); s.face.localToWorld(w); const q = w.clone().project(camera); return { x: (q.x + 1) / 2 * innerWidth, y: (1 - q.y) / 2 * innerHeight, w: { x: w.x, y: w.y, z: w.z } }; });
+    const xs = pts.map(q => q.x), ys = pts.map(q => q.y);
+    const ctr = s.face.getWorldPosition(new THREE.Vector3());
+    return { center: { x: ctr.x, y: ctr.y, z: ctr.z }, spot: s.spot, n: s.n, name: s.name, par: s.par, ft: s.ft, line: s.line, world: s.world, damaged: s.damaged, counts: s.counts, canvas: { w: s.canvas.width, h: s.canvas.height }, posts: s.posts, tilt: +s.root.children.find(c => c.isGroup)?.rotation.z.toFixed(3),
+      screen: { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }, inFront: pts.every(q => q.w.y > -5), meshes: s.root.children.length, solid: (H.segs || []).filter(q => q.kind === 'sign').length,
+      facts: { trees: H.trees.filter(q => !q.border).length, rivers: (H.data.rivers || []).length, ponds: (H.data.ponds || []).length, craters: (H.data.craters || []).length, ice: (H.data.icePatches || []).length, bridges: (H.data.bridges || []).length } }; },
+  signCanvas: () => H.sign?.canvas.toDataURL('image/png'),
   coins: () => coinsState(), skimPuffs: () => S.skimPuffs || 0,
   coinPayout, coinStreakAfter, COIN_R, COIN_PAY, COIN_SPECIAL,
   coinDay, setCoinDay: (d) => { S.coins.dayOverride = d || null; },
