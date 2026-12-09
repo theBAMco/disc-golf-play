@@ -3089,7 +3089,7 @@ function loadHole(idx, { practice = false } = {}) {
   GROUND_U.gStripeDir.value.set(H.basket.x - H.tee.x, H.basket.z - H.tee.z).normalize();
   { const gx = GFX[WORLD.id] || GFX.park, f = Math.atan2(H.basket.x - H.tee.x, -(H.basket.z - H.tee.z)) + gx.sunAz; // yaw of the hole + offset
     scene.userData.sky.material.uniforms.sunDir.value.set(Math.sin(f) * Math.cos(gx.sunEl), Math.sin(gx.sunEl), -Math.cos(f) * Math.cos(gx.sunEl)); }
-  S.throws = 0; S.penalties = 0; S.curve = 0; S.tomahawk = false; S.height = HT_NORMAL; S.result = null; S.lastThrow = null; S.events = [];
+  S.camZoom = 1; S.camTilt = 0; S.throws = 0; S.penalties = 0; S.curve = 0; S.tomahawk = false; S.height = HT_NORMAL; S.result = null; S.lastThrow = null; S.events = [];
   S.leavesInit = false; S.snowInit = false; S.penguinHops = 0; S.puffs = 0; S.sizzles = 0; S.ventBoosts = 0;
   S.wind = practice || S.windMode === 'calm' ? CALM : windFor(COURSE.id, idx, S.roundSeed, (WORLDS[COURSE.world] || WORLDS.park).windMax, (WORLDS[COURSE.world] || WORLDS.park).windMin);
   setFlagWind();
@@ -3909,6 +3909,7 @@ function updateFlight(dt) {
 
 function onLanded() {
   S.restTimer = 0;
+  S.landed = { x: S.pos.x, z: S.pos.z, ob: !!H.isOB(S.pos.x, S.pos.z) }; // test link only: where the disc came to rest (before an OB reset)
   if (H.isOB(S.pos.x, S.pos.z)) {
     S.throws++; S.penalties++;
     S.events.push({ type: 'ob', disc: S.disc, throw: S.throws });
@@ -4050,7 +4051,7 @@ function desiredAimCam() {
   const base = S.lie;
   const near = distToBasket() < 15;
   const wet = H.hasWater && !near; // water holes: a higher camera so you can read the river
-  const back = near ? 4 : wet ? 7.5 : 6, up = near ? 2.2 : wet ? 5.2 : 2.8;
+  const zoom = S.camZoom || 1, back = (near ? 4 : wet ? 7.5 : 6) * zoom, up = (near ? 2.2 : wet ? 5.2 : 2.8) * (0.6 + 0.4 * zoom) + (S.camTilt || 0); // pinch = zoom, two-finger up/down = tilt (reset each hole)
   const portrait = camera.aspect < 1;
   const look = AIMCAM.look.copy(base).addScaledVector(d, near ? 6 : wet ? (portrait ? 20 : 26) : portrait ? 16 : 22);
   look.y = (near ? H.basket.y + 0.8 : H.groundY(look.x, look.z) + (portrait ? 0.2 : 1.5) + (wet ? -0.5 : 0));
@@ -4087,7 +4088,8 @@ function updateCamera(dt) {
     const t = performance.now() / 1000, B = H.basket;
     CAMT.pos.set(B.x + Math.sin(t * 0.4) * 5, B.y + 2.4, B.z + Math.cos(t * 0.4) * 5); CAMT.look.set(B.x, B.y + 1.0, B.z); target = CAMT.out;
   } else { target = desiredAimCam(); aimT = true; }
-  const k = 1 - Math.exp(-dt * (S.phase === 'flying' ? 5 : 4));
+  const turning = aimT && performance.now() - (S.orbitAt || 0) < 300;
+  const k = 1 - Math.exp(-dt * (S.phase === 'flying' ? 5 : turning ? 7 : 4));
   if (!(aimT && swingAroundLie(target.pos, k))) camPos.lerp(target.pos, k);
   camLook.lerp(target.look, k);
   camera.position.copy(camPos); camera.lookAt(camLook);
@@ -4196,14 +4198,36 @@ if (coarse) document.body.classList.add('coarse');
 const canvas = renderer.domElement;
 canvas.addEventListener('pointerdown', e => {
   hideMenu();
+  if (e.pointerType === 'mouse' && e.button === 2) { if (!S.pull && (S.phase === 'aim' || S.phase === 'charging')) { orbit.mouse = { id: e.pointerId, x: e.clientX }; try { canvas.setPointerCapture(e.pointerId); } catch {} } return; } // right mouse button: drag to turn the view
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-  if (S.pull && e.pointerId !== S.pull.id) { endPull(null, true); return; } // a second finger cancels (no accidental pinch throws)
+  if (e.pointerType !== 'mouse') touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); // fingers only: the mouse keeps its old behaviour
+  if (touches.size >= 2) { // a second finger: no throw (no accidental pinch throws); the two fingers turn / zoom / tilt the view instead
+    if (S.pull) endPull(null, true);
+    if (S.phase === 'aim') orbitStart();
+    return;
+  }
   if (startPull(e)) { try { canvas.setPointerCapture(e.pointerId); } catch {} }
 });
-addEventListener('pointermove', e => { if (S.pull && e.pointerId === S.pull.id) { S.pull.x = e.clientX; S.pull.y = e.clientY; updatePull(); } });
-addEventListener('pointerup', e => endPull(e));
-addEventListener('pointercancel', e => endPull(e, true));
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; endPull(null, true); if (S.phase === 'charging' && S.charge) { S.charge = null; S.phase = 'aim'; S.power = 0; } });
+// View turning. One finger always throws (pull back), so the view is turned with two fingers (drag sideways = turn all the way round, pinch = zoom,
+// drag up/down = tilt), with the right mouse button on desktop (wheel = zoom), with the ◀ ▶ buttons and with the arrow keys (steady 0.9 rad/s, unchanged).
+const orbit = { on: false, mid: null, dist: 0, mouse: null }, touches = new Map();
+const TURN_PER_PX = 2 * Math.PI / Math.max(360, Math.min(innerWidth, 900)); // dragging across the screen turns the view one full circle
+function turnView(d) { if (!d) return; if (S.pull) { S.pull.baseYaw += d; updatePull(); } else S.yaw += d; S.orbitAt = performance.now(); }
+function viewTweak(zoomMul, dTilt) { S.camZoom = THREE.MathUtils.clamp((S.camZoom || 1) * zoomMul, 0.55, 2); S.camTilt = THREE.MathUtils.clamp((S.camTilt || 0) + dTilt, -1.2, 6); S.orbitAt = performance.now(); }
+function twoFingers() { const a = [...touches.values()]; if (a.length < 2) return null; return { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2, d: Math.max(20, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y)) }; }
+function orbitStart() { const t = twoFingers(); orbit.on = !!t; orbit.mid = t; }
+addEventListener('pointermove', e => {
+  if (S.pull && e.pointerId === S.pull.id) { S.pull.x = e.clientX; S.pull.y = e.clientY; updatePull(); }
+  const t = touches.get(e.pointerId); if (t) { t.x = e.clientX; t.y = e.clientY; }
+  if (orbit.on && t && (S.phase === 'aim')) { const m = twoFingers(); if (m && orbit.mid) {
+    turnView(-(m.x - orbit.mid.x) * TURN_PER_PX); viewTweak(orbit.mid.d / m.d, (orbit.mid.y - m.y) * 0.02); } orbit.mid = m; }
+  if (orbit.mouse && e.pointerId === orbit.mouse.id) { if (S.phase === 'aim' || S.phase === 'charging') turnView(-(e.clientX - orbit.mouse.x) * TURN_PER_PX); orbit.mouse.x = e.clientX; }
+});
+const endTouch = e => { touches.delete(e.pointerId); if (touches.size < 2) { orbit.on = false; orbit.mid = null; } if (orbit.mouse && e.pointerId === orbit.mouse.id) orbit.mouse = null; };
+addEventListener('wheel', e => { if (e.target === canvas && (S.phase === 'aim' || S.phase === 'charging')) { e.preventDefault(); viewTweak(Math.exp(e.deltaY * 0.001), 0); } }, { passive: false });
+addEventListener('pointerup', e => { endTouch(e); endPull(e); });
+addEventListener('pointercancel', e => { endTouch(e); endPull(e, true); });
+addEventListener('blur', () => { touches.clear(); orbit.on = false; orbit.mouse = null; for (const k in keys) keys[k] = false; endPull(null, true); if (S.phase === 'charging' && S.charge) { S.charge = null; S.phase = 'aim'; S.power = 0; } });
 for (const ev of ['contextmenu', 'gesturestart', 'gesturechange', 'selectstart', 'dragstart']) addEventListener(ev, e => e.preventDefault());
 addEventListener('touchmove', e => { if (!e.target.closest?.('#picker, #scorecard')) e.preventDefault(); }, { passive: false }); // block page pan/zoom, but let the picker/card scroll
 addEventListener('dblclick', e => e.preventDefault());
@@ -5758,6 +5782,7 @@ window.__game = {
   restart: restartHole,
   placeDisc(x, z) { S.lie.set(x, 0, z); resetToLie(); snapCamera(); },
   setAim(yaw) { S.yaw = yaw; },
+  landed: () => S.landed || null, view: () => ({ zoom: S.camZoom || 1, tilt: S.camTilt || 0, camYaw: Math.atan2(camera.getWorldDirection(new THREE.Vector3()).x, -camera.getWorldDirection(new THREE.Vector3()).z), camPos: { x: camera.position.x, y: camera.position.y, z: camera.position.z } }),
   aimAtBasket() { S.yaw = yawToward(S.lie, H.basket); },
   aimAt(x, z) { S.yaw = yawToward(S.lie, new THREE.Vector3(x, 0, z)); },
   setCurve(c) { S.curve = c; S.tomahawk = false; }, setHeight: (h) => { const i = typeof h === 'string' ? HEIGHTS.findIndex(x => x.key === h || x.name.toLowerCase() === h.toLowerCase()) : h; if (i >= 0) setHeight(i); }, height: () => ({ idx: S.height, key: HEIGHTS[S.height].key, used: HEIGHTS[S.htUsed].key, name: HEIGHTS[S.height].name }), HEIGHTS, setTomahawk: (on) => toggleTomahawk(on), TOMA, tomahawk: () => ({ on: !!S.tomahawk, used: !!S.tomaUsed, flip: S.fs?.flip || 0, discRollZ: +disc.rotation.z.toFixed(3) }),
